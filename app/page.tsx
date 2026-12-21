@@ -57,7 +57,7 @@ export default function Home() {
         className="flex-1 px-3 py-4 sm:px-6 sm:py-8 lg:px-8 lg:py-10"
       >
         <div className="mx-auto w-full max-w-[1160px] overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_1px_4px_rgba(31,30,28,0.03)] sm:rounded-3xl">
-          <Hero resumeAvailable={resumeAvailable} hasPhoto={true} />
+          <Hero resumeAvailable={resumeAvailable} hasPhoto={false} />
           <About />
           <Education />
           <Expertise />
