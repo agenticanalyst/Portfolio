@@ -23,13 +23,13 @@ export function Hero({ resumeAvailable, hasPhoto }: HeroProps) {
     >
       <div className="mx-auto flex max-w-3xl flex-col items-center">
         {hasPhoto ? (
-          <div className="reveal-fade relative mb-6 h-24 w-24 overflow-hidden rounded-full border border-line bg-surface-subtle">
+          <div className="reveal-fade relative mb-6 h-28 w-28 overflow-hidden rounded-full border-4 border-surface shadow-[0_8px_30px_rgba(31,30,34,0.10)] ring-1 ring-line sm:h-36 sm:w-36">
             <Image
-              src="/images/profile.jpg"
+              src="/images/profile.png"
               alt={`${profileData.name} portrait`}
               fill
               priority
-              sizes="96px"
+              sizes="(max-width: 640px) 112px, 144px"
               className="object-cover"
             />
           </div>
