@@ -9,8 +9,11 @@ export const experienceData: ExperienceEntry[] = [
     role: "Data Analyst Intern",
     duration: "December 2026 - Present",
     location: "Jabalpur, Madhya Pradesh",
-    summary:
-      "Completed Batch 011 data analytics projects (FreshCart Data Analytics and QuickBite) involving data auditing, cleaning, Python analysis, SQL querying, Excel KPI reporting, and structured business insights.",
+    summary: "Worked on retail data auditing and analytics projects for LogicByte.",
+    bullets: [
+      "Cleaned a retail dataset from 2,657 raw records to 2,577 validated records using Python, Pandas, and SQL.",
+      "Analyzed delivered revenue, profit, and margin KPIs for the FreshCart analytics project using Excel and SQL.",
+    ],
     tools: ["Python", "SQL", "Pandas", "SQLite", "Excel"],
     linkedProjects: [
       { title: "FreshCart Data Analytics", slug: "freshcart-analytics" },
@@ -23,8 +26,13 @@ export const experienceData: ExperienceEntry[] = [
     source: "User internship record",
     organization: "Yuva Intern by Henry Harvin",
     role: "Virtual R Data Analyst Intern",
-    duration: "23 July 2026 - 20 August 2026",
-    summary: "Completed a virtual internship project on Hospital Demand Forecasting using R, RStudio, and ggplot2.",
+    duration: "Jul 2026 - Aug 2026",
+    summary: "Completed a virtual internship project on Hospital Demand Forecasting.",
+    bullets: [
+      "Explored healthcare demand data and historical patterns using R, RStudio, and ggplot2.",
+      "Created visualizations to present demand trends and support hospital-planning observations.",
+      "TODO: Add the verified dataset size, the analysis method used, and the main documented finding.",
+    ],
     tools: ["R", "RStudio", "ggplot2"],
   },
   {

@@ -8,19 +8,23 @@ import freshcartAnalytics from "./freshcart-analytics.json";
 import healthcareDemandForecasting from "./healthcare-demand-forecasting.json";
 import quickbiteDeliveryAnalytics from "./quickbite-delivery-analytics.json";
 import smartStudentSuccessPredictor from "./smart-student-success-predictor.json";
+import resolveAI from "./resolve-ai.json";
+import portfolioWebsite from "./portfolio-website.json";
 import type { CareerTrackId, ProjectCaseStudy } from "../schema";
 
 const rawProjects: ProjectCaseStudy[] = [
-  healthcareDemandForecasting as ProjectCaseStudy,
-  bankingCreditRisk as ProjectCaseStudy,
-  quickbiteDeliveryAnalytics as ProjectCaseStudy,
   freshcartAnalytics as ProjectCaseStudy,
+  quickbiteDeliveryAnalytics as ProjectCaseStudy,
+  bankingCreditRisk as ProjectCaseStudy,
+  healthcareDemandForecasting as ProjectCaseStudy,
   aiSaasDashboard as ProjectCaseStudy,
   aiResearchAssistant as ProjectCaseStudy,
   smartStudentSuccessPredictor as ProjectCaseStudy,
   customerChurnAnalysis as ProjectCaseStudy,
   businessListingDashboard as ProjectCaseStudy,
   customerShoppingBehavior as ProjectCaseStudy,
+  resolveAI as ProjectCaseStudy,
+  portfolioWebsite as ProjectCaseStudy,
 ];
 
 function validateProject(project: ProjectCaseStudy): boolean {

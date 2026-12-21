@@ -36,9 +36,20 @@ export function Timeline({ entries }: TimelineProps) {
               </span>
             </div>
 
-            <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-ink-muted">
-              {entry.summary}
-            </p>
+            {entry.bullets && entry.bullets.length > 0 ? (
+              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-muted">
+                {entry.bullets.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-ink-muted">
+                {entry.summary}
+              </p>
+            )}
 
             {entry.linkedProjects && entry.linkedProjects.length > 0 ? (
               <div className="mt-4 flex flex-wrap gap-3">

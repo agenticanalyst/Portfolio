@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { personalInfo } from "@/data/personal";
+import { profileData } from "@/content/profile";
 import { ArrowUpIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
 
 const footerNav = [
@@ -11,13 +11,10 @@ const footerNav = [
   { label: "Education", href: "/#education" },
   { label: "Expertise", href: "/#expertise" },
   { label: "Projects", href: "/#projects" },
-  { label: "Research & Learning", href: "/#research-learning" },
-  { label: "Skills", href: "/#skills" },
   { label: "Experience", href: "/#experience" },
-  { label: "Achievements", href: "/#achievements" },
-  { label: "Coding Profiles", href: "/#coding-profiles" },
   { label: "Resume", href: "/#resume" },
   { label: "Contact", href: "/#contact" },
+  { label: "GitHub", href: profileData.githubUrl },
 ];
 
 const emptySubscribe = () => () => {};
@@ -39,17 +36,16 @@ export function Footer() {
         <div className="grid gap-8 border-b border-border pb-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="text-base font-semibold text-foreground">
-              {personalInfo.name}
+              {profileData.name}
             </p>
             <p className="mt-1 text-sm font-medium text-accent">
-              {personalInfo.academicSubtitle}
+              B.Tech in Artificial Intelligence and Data Science
             </p>
             <p className="mt-1 text-xs text-secondary">
-              {personalInfo.headline}
+              {profileData.headline}
             </p>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-secondary">
-              {personalInfo.location} · Combining software engineering, machine
-              learning, and modern artificial intelligence.
+              {profileData.location}
             </p>
           </div>
 
@@ -76,7 +72,7 @@ export function Footer() {
           <div className="flex flex-col items-start justify-between gap-4 md:col-span-3 md:items-end">
             <div className="flex items-center gap-2.5">
               <a
-                href={personalInfo.githubUrl}
+                href={profileData.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -85,7 +81,7 @@ export function Footer() {
                 <GitHubIcon className="h-4 w-4" />
               </a>
               <a
-                href={personalInfo.linkedinUrl}
+                href={profileData.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -94,7 +90,7 @@ export function Footer() {
                 <LinkedInIcon className="h-4 w-4" />
               </a>
               <a
-                href={`mailto:${personalInfo.email}`}
+                href={`mailto:${profileData.email}`}
                 aria-label="Email"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-secondary transition-colors hover:border-accent/50 hover:text-foreground"
               >
@@ -115,7 +111,7 @@ export function Footer() {
 
         <div className="mt-6 flex flex-col items-start justify-between gap-2 text-xs text-secondary sm:flex-row sm:items-center">
           <p>
-            © {currentYear} {personalInfo.name}. All rights reserved.
+            © {currentYear} {profileData.name}. All rights reserved.
           </p>
           <p className="font-mono text-[11px]">
             Built with Next.js &amp; TypeScript

@@ -45,11 +45,11 @@ export function CodingProfiles() {
   return (
     <section id="coding-profiles" className="border-t border-line bg-surface px-6 py-16 sm:px-10 sm:py-20 lg:px-14">
       <SectionHeader
-        index="09 / Coding Profiles"
+        index="07 / Coding Profiles"
         title="Code & Open Repositories"
         description="Public engineering work and verified project repositories. No competitive-programming statistics are shown until a profile is available."
       />
-      <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
+      <div className="grid gap-5">
         <article className="rounded-xl border border-line bg-surface-subtle p-6">
           <div className="flex items-start justify-between border-b border-line pb-4">
             <div className="flex items-center gap-3">
@@ -77,19 +77,6 @@ export function CodingProfiles() {
           </div>
         </article>
 
-        <aside className="rounded-xl border border-line bg-surface-subtle p-6">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">LeetCode</p>
-          {codingProfilesConfig.leetcodeUrl ? (
-            <a href={codingProfilesConfig.leetcodeUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-ink">
-              Open profile <ArrowUpRightIcon className="h-4 w-4" />
-            </a>
-          ) : (
-            <>
-              <h3 className="mt-3 font-serif text-xl font-semibold text-ink">Profile pending</h3>
-              <p className="mt-2 text-xs leading-relaxed text-ink-muted">No LeetCode URL has been verified, so statistics and a profile link are intentionally omitted.</p>
-            </>
-          )}
-        </aside>
       </div>
     </section>
   );

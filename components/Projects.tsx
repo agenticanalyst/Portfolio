@@ -9,9 +9,9 @@ import { ArrowRightIcon, ArrowUpRightIcon, GitHubIcon } from "./Icons";
 import { SectionHeader } from "./SectionHeader";
 
 const thumbnailBySlug: Record<string, string> = {
-  "healthcare-demand-forecasting": "/projects/bankrisk-ai.svg",
+  "healthcare-demand-forecasting": "/projects/hospitalops-ai.svg",
   "banking-credit-risk": "/projects/bankrisk-ai.svg",
-  "quickbite-delivery-analytics": "/projects/ai-powered-applications.svg",
+  "quickbite-delivery-analytics": "/projects/quickbite-data-analytics.svg",
   "freshcart-analytics": "/projects/freshcart-data-analytics.svg",
   "ai-saas-dashboard": "/projects/ai-saas-dashboard.svg",
   "ai-research-assistant": "/projects/ai-research-assistant.svg",
@@ -19,6 +19,19 @@ const thumbnailBySlug: Record<string, string> = {
   "customer-churn-analysis": "/projects/customer-churn-analysis.svg",
   "business-listing-dashboard": "/projects/business-listing-dashboard.svg",
   "customer-shopping-behavior": "/projects/customer-shopping-behavior.svg",
+  "resolve-ai": "/projects/resolve-ai.svg",
+  "portfolio-website": "/projects/portfolio-website.svg",
+};
+
+const outcomeBySlug: Record<string, string> = {
+  "freshcart-analytics": "Cleaned 2,657 records to 2,577 and reconciled retail revenue and profit.",
+  "quickbite-delivery-analytics": "Analyzed 14,673 orders across delivery time, cancellations, and retention.",
+  "banking-credit-risk": "Built a synthetic credit-risk prototype with FastAPI, Random Forest, and a React dashboard.",
+  "healthcare-demand-forecasting": "Built a synthetic 13-week forecasting and resource-planning dashboard.",
+  "ai-saas-dashboard": "Built a full-stack SaaS workspace with Django REST, React, PostgreSQL, Redis, and Docker.",
+  "ai-research-assistant": "Built an n8n research agent with Groq, memory, calculator, Wikipedia, and HTTP tools.",
+  "resolve-ai": "Public agentic complaint-management project; implementation details require repository documentation.",
+  "portfolio-website": "Built a Next.js portfolio with verified case studies, SEO, resume downloads, and a protected contact API.",
 };
 
 export function Projects() {
@@ -103,7 +116,9 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
         <h3 className="mt-3 font-serif text-xl font-semibold leading-tight text-ink">
           <Link href={`/projects/${project.slug}`} className="hover:text-accent">{project.title}</Link>
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{project.shortDescription}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+          {outcomeBySlug[project.slug] ?? project.shortDescription}
+        </p>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {project.techStack.slice(0, 5).map((tech) => (
             <span key={tech} className="rounded-md border border-line bg-surface-subtle px-2 py-1 font-mono text-[10px] text-ink-muted">{tech}</span>

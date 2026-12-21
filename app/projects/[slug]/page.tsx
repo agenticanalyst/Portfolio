@@ -27,10 +27,22 @@ export async function generateMetadata(props: {
   return {
     title: `${project.title} — Case Study`,
     description: project.shortDescription,
+    alternates: {
+      canonical: `/projects/${slug}`,
+    },
     openGraph: {
       title: `${project.title} | ${profileData.name}`,
       description: project.shortDescription,
       type: "article",
+      url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://saurabh-sen-portfolio.vercel.app"}/projects/${slug}`,
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${project.title} project case study`,
+        },
+      ],
     },
   };
 }

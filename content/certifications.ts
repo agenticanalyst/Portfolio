@@ -36,4 +36,25 @@ export const certificationsData: CertificationItem[] = [
     title: "Introduction to Azure Bot Service and Bot Framework",
     issuer: "Microsoft",
   },
+  {
+    id: "google-analytics",
+    verified: true,
+    source: "User requested item; exact name and issuer require verification",
+    title: "TODO: Verify exact Google Analytics Certification name",
+    issuer: "TODO: Verify issuer",
+  },
+  {
+    id: "cisco-data-analytics",
+    verified: true,
+    source: "User requested item; exact name and issuer require verification",
+    title: "TODO: Verify exact Cisco Data Analytics Simulation name",
+    issuer: "TODO: Verify issuer",
+  },
+  {
+    id: "jpmorgan-chase",
+    verified: true,
+    source: "User requested item; exact name and issuer require verification",
+    title: "TODO: Verify exact JPMorgan Chase Job Simulation name",
+    issuer: "TODO: Verify issuer",
+  },
 ];

@@ -12,13 +12,13 @@ export const profileData: ProfileData = {
   linkedinUrl: "https://www.linkedin.com/in/saurabh-sen-a25768330/",
   githubUrl: "https://github.com/agenticanalyst",
   githubUsername: "agenticanalyst",
-  headline: "DATA SCIENCE | SOFTWARE ENGINEERING",
+  headline: "Data Analyst | Machine Learning | Generative AI",
   introduction:
-    "I am an Artificial Intelligence and Data Science student interested in building data-driven solutions and practical software applications. I enjoy solving real-world problems through programming, analytics, machine learning and modern software development.",
+    "Data Analyst Intern at LogicByte, with work on cleaning FreshCart from 2,657 to 2,577 records and analyzing 14,673 QuickBite orders. I also build Machine Learning and Generative AI projects, including BankRisk AI on clearly labelled synthetic data. Software Engineering supports my work through practical web and API development.",
   aboutParagraphs: [
-    "I am pursuing a Bachelor of Technology in Artificial Intelligence and Data Science at Shri Ram Institute of Technology, Jabalpur (Rajiv Gandhi Proudyogiki Vishwavidyalaya, 2024–2028).",
-    "My work is centered on two complementary disciplines: Data Science—spanning data auditing, SQL analytics, statistical modeling, PySpark pipelines, machine learning, and RAG/agentic workflows—and Software Engineering—building RESTful APIs, relational data layers, and responsive web applications.",
-    "Across both tracks, I prioritize transparent methodology: auditing raw records before modeling, documenting assumptions and limitations clearly, and structuring software into modular, maintainable components.",
+    "I am pursuing a B.Tech in Artificial Intelligence and Data Science at Shri Ram Institute of Technology, Jabalpur (RGPV, 2024–2028).",
+    "My work combines data analysis, SQL, Python, machine learning, and practical software development.",
+    "I use a transparent methodology: audit the data, document assumptions, test the work, and state limitations clearly.",
   ],
   education: [
     {

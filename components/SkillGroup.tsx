@@ -28,7 +28,7 @@ export function SkillGroup({ group }: SkillGroupProps) {
             className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium ${levelClasses[skill.level]}`}
           >
             <span>{skill.name}</span>
-            <span className="font-mono text-[10px] opacity-75">
+            <span className="font-mono text-[10px] text-accent">
               · {skill.level === "Currently Learning" ? "Learning" : skill.level}
             </span>
           </span>

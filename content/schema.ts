@@ -67,6 +67,7 @@ export interface ExperienceEntry extends VerifiedItem {
   duration: string;
   location?: string;
   summary: string;
+  bullets?: string[];
   tools: string[];
   linkedProjects?: {
     title: string;

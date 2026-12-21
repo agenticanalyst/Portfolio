@@ -143,7 +143,7 @@ export function Contact() {
       className="border-t border-border bg-surface px-6 py-16 sm:px-10 sm:py-20 lg:px-14"
     >
       <SectionHeader
-        index="11 / Contact & Business Inquiry"
+        index="09 / Contact"
         title="Get in Touch"
         description="Open to internships, full-stack software engineering roles, data science collaborations, and technical discussions."
       />
@@ -160,60 +160,52 @@ export function Contact() {
               submit the structured inquiry form.
             </p>
 
-            <dl className="mt-6 space-y-4 text-sm">
+            <div className="mt-6 space-y-4 text-sm">
               <div className="flex items-start gap-3">
                 <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
-                  <dt className="font-mono text-[11px] uppercase text-secondary">
-                    Email {personalInfo.isEmailPlaceholder ? "(Editable Placeholder)" : ""}
-                  </dt>
-                  <dd>
+                  <p className="font-mono text-[11px] uppercase text-secondary">Email</p>
+                  <p>
                     <a
                       href={`mailto:${personalInfo.email}`}
                       className="font-medium text-foreground transition-colors hover:text-accent"
                     >
                       {personalInfo.email}
                     </a>
-                  </dd>
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
-                  <dt className="font-mono text-[11px] uppercase text-secondary">
-                    Phone {personalInfo.isPhonePlaceholder ? "(Editable Placeholder)" : ""}
-                  </dt>
-                  <dd>
+                  <p className="font-mono text-[11px] uppercase text-secondary">Phone</p>
+                  <p>
                     <a
                       href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
                       className="font-medium text-foreground transition-colors hover:text-accent"
                     >
                       {personalInfo.phone}
                     </a>
-                  </dd>
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
-                  <dt className="font-mono text-[11px] uppercase text-secondary">
-                    Location
-                  </dt>
-                  <dd className="font-medium text-foreground">
+                  <p className="font-mono text-[11px] uppercase text-secondary">Location</p>
+                  <p className="font-medium text-foreground">
                     {personalInfo.location}
-                  </dd>
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <GitHubIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
-                  <dt className="font-mono text-[11px] uppercase text-secondary">
-                    GitHub
-                  </dt>
-                  <dd>
+                  <p className="font-mono text-[11px] uppercase text-secondary">GitHub</p>
+                  <p>
                     <a
                       href={personalInfo.githubUrl}
                       target="_blank"
@@ -222,17 +214,15 @@ export function Contact() {
                     >
                       github.com/{personalInfo.githubUsername}
                     </a>
-                  </dd>
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <LinkedInIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
-                  <dt className="font-mono text-[11px] uppercase text-secondary">
-                    LinkedIn {personalInfo.isLinkedinPlaceholder ? "(Editable Placeholder)" : ""}
-                  </dt>
-                  <dd>
+                  <p className="font-mono text-[11px] uppercase text-secondary">LinkedIn</p>
+                  <p>
                     <a
                       href={personalInfo.linkedinUrl}
                       target="_blank"
@@ -241,10 +231,10 @@ export function Contact() {
                     >
                       LinkedIn Profile
                     </a>
-                  </dd>
+                  </p>
                 </div>
               </div>
-            </dl>
+            </div>
           </div>
         </aside>
 
@@ -257,7 +247,6 @@ export function Contact() {
           >
             {/* Honeypot field hidden from human users */}
             <div className="hidden" aria-hidden="true">
-              <label htmlFor="contact-website">Website</label>
               <input
                 id="contact-website"
                 name="website"

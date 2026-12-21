@@ -20,7 +20,9 @@ export default function Home() {
     path.join(process.cwd(), "public", "resume", "Saurabh_Sen_Resume.pdf")
   );
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://saurabhsen.dev";
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://saurabh-sen-portfolio.vercel.app";
   const primaryEdu = profileData.education[0];
 
   const jsonLd = {

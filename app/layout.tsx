@@ -15,7 +15,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://saurabhsen.dev";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://saurabh-sen-portfolio.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -24,18 +26,6 @@ export const metadata: Metadata = {
     template: `%s | ${profileData.name}`,
   },
   description: profileData.introduction,
-  keywords: [
-    "Saurabh Sen",
-    "Data Science",
-    "Software Engineering",
-    "Machine Learning",
-    "Python",
-    "SQL",
-    "FastAPI",
-    "React",
-    "Next.js",
-    "Jabalpur",
-  ],
   authors: [{ name: profileData.name, url: profileData.githubUrl }],
   creator: profileData.name,
   alternates: {
@@ -48,11 +38,20 @@ export const metadata: Metadata = {
     siteName: profileData.name,
     title: `${profileData.name} — ${profileData.headline}`,
     description: profileData.introduction,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Saurabh Sen — Data Analyst, Machine Learning and Generative AI portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${profileData.name} — ${profileData.headline}`,
     description: profileData.introduction,
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,

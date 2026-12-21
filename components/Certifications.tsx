@@ -11,7 +11,7 @@ export function Certifications() {
     <Section id="certifications" className="bg-surface">
       <SectionHeading
         eyebrow="06 / Certifications"
-        title="Verified Certifications & Training"
+        title="Certifications and Job Simulations"
       />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

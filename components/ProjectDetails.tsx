@@ -39,6 +39,29 @@ export function ProjectDetails({ project }: { project: ProjectCaseStudy }) {
           </div>
         ) : null}
 
+        <section className="mb-10 overflow-hidden rounded-xl border border-line bg-surface-subtle p-5 sm:p-7" aria-label="Project architecture diagram">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">Project architecture</p>
+          <h2 className="mt-2 font-serif text-xl font-semibold text-ink">{project.title} system map</h2>
+          {project.architecture?.layers?.length ? (
+            <div className="mt-6 grid items-stretch gap-3 md:grid-cols-3">
+              {project.architecture.layers.map((layer, index) => (
+                <div key={layer.name} className="relative rounded-lg border border-line bg-surface p-4">
+                  {index < project.architecture!.layers.length - 1 ? (
+                    <span aria-hidden="true" className="absolute top-1/2 -right-3 hidden h-px w-6 bg-accent/50 md:block" />
+                  ) : null}
+                  <span className="font-mono text-[10px] text-accent">0{index + 1}</span>
+                  <h3 className="mt-1 text-sm font-semibold text-ink">{layer.name}</h3>
+                  <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-ink-muted">{layer.description}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-6 rounded-lg border border-dashed border-line bg-surface p-5 text-sm text-ink-muted">
+              TODO: Architecture diagram details are not available until repository documentation is verified.
+            </div>
+          )}
+        </section>
+
         <div className="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
           <aside>
             <div className="lg:sticky lg:top-24">
@@ -61,6 +84,38 @@ export function ProjectDetails({ project }: { project: ProjectCaseStudy }) {
 
           <div className="space-y-12">
             <DetailSection title="Project overview" content={project.overview} />
+            <DetailSection
+              title="Problem"
+              content={project.problemStatement ?? "TODO: A verified problem statement is not available in the repository evidence."}
+            />
+            <DetailSection
+              title="Data"
+              content={project.dataset?.summary ?? "TODO: Dataset or source-data details are not available in the verified repository evidence."}
+            />
+            {(project.workflow || project.dataProcessing || project.implementation || project.modelDevelopment) ? (
+              <ListSection
+                title="Method"
+                items={[
+                  ...(project.workflow ?? []),
+                  ...(project.dataProcessing ?? []),
+                  ...(project.implementation ?? []),
+                  ...(project.modelDevelopment ?? []),
+                ]}
+              />
+            ) : (
+              <DetailSection
+                title="Method"
+                content="TODO: The repository method should be reviewed and summarized without inventing implementation details."
+              />
+            )}
+            <DetailSection
+              title="Result"
+              content={project.results?.summary ?? "TODO: No benchmark, accuracy, or measured outcome is published in the verified repository evidence."}
+            />
+            <ListSection
+              title="Limitations"
+              items={project.limitations ?? ["TODO: Repository limitations should be reviewed and documented before publication."]}
+            />
             {project.problemStatement ? <DetailSection title="Problem statement" content={project.problemStatement} /> : null}
             {project.objectives ? <ListSection title="Objectives" items={project.objectives} /> : null}
             {project.proposedSolution ? <DetailSection title="Solution" content={project.proposedSolution} /> : null}

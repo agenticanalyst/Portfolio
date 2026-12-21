@@ -1,0 +1,57 @@
+{
+  "verified": true,
+  "source": "https://github.com/agenticanalyst/ResolveAI",
+  "slug": "resolve-ai",
+  "title": "ResolveAI",
+  "subtitle": "Agentic Complaint Management Platform",
+  "shortDescription": "Public repository describing an agentic AI complaint management platform with multi-agent systems, RAG, and workflow automation.",
+  "tracks": ["software-engineering", "data-science"],
+  "layout": "ai",
+  "featured": false,
+  "classification": "listed",
+  "repoName": "ResolveAI",
+  "repoUrl": "https://github.com/agenticanalyst/ResolveAI",
+  "liveDemoUrl": null,
+  "techStack": [
+    "Multi-Agent Systems",
+    "RAG",
+    "Workflow Automation",
+    "TODO: Verify framework and language"
+  ],
+  "dataAndScopeNote": "Repository evidence is limited to the public repository description. Source files and implementation details are not currently available in the repository.",
+  "overview": "ResolveAI is listed as an Agentic AI-powered complaint management platform integrating multi-agent systems, RAG, and intelligent workflow automation.",
+  "problemStatement": "TODO: Add the verified problem statement from repository documentation.",
+  "objectives": [
+    "TODO: Add verified objectives once repository documentation is available.",
+    "Publish the actual architecture and workflow only after source files are added."
+  ],
+  "proposedSolution": "TODO: Add the implemented solution from verified repository source and documentation.",
+  "architecture": {
+    "summary": "TODO: Architecture diagram and component details cannot be confirmed until source files are published.",
+    "layers": [
+      {
+        "name": "TODO: Application Layer",
+        "components": ["Repository source pending"],
+        "description": "No implementation components can be confirmed without repository source."
+      }
+    ]
+  },
+  "workflow": [
+    "TODO: Add the verified end-to-end workflow.",
+    "TODO: Add architecture and tool-calling details."
+  ],
+  "dataset": {
+    "summary": "TODO: Dataset source and complaint data format are not available.",
+    "details": [
+      "No dataset metrics or records are claimed until repository documentation is added."
+    ]
+  },
+  "limitations": [
+    "Repository currently contains no source implementation or README evidence.",
+    "The public description is insufficient to publish implementation claims."
+  ],
+  "futureScope": [
+    "Add source code and README documentation.",
+    "Replace TODO sections with verified architecture, workflow, dataset, evaluation, and limitations."
+  ]
+}

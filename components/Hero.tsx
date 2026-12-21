@@ -25,7 +25,7 @@ export function Hero({ resumeAvailable, hasPhoto }: HeroProps) {
         {hasPhoto ? (
           <div className="reveal-fade relative mb-6 h-28 w-28 overflow-hidden rounded-full border-4 border-surface shadow-[0_8px_30px_rgba(31,30,34,0.10)] ring-1 ring-line sm:h-36 sm:w-36">
             <Image
-              src="/images/profile.png"
+              src="/images/saurabh-profile.jpg"
               alt={`${profileData.name} portrait`}
               fill
               priority
@@ -58,6 +58,20 @@ export function Hero({ resumeAvailable, hasPhoto }: HeroProps) {
         <p className="reveal-fade-delay mt-6 max-w-[65ch] text-base leading-relaxed text-ink-muted sm:text-[17px]">
           {profileData.introduction}
         </p>
+
+        <div className="reveal-fade-delay mt-7 grid w-full max-w-2xl grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface-subtle sm:grid-cols-4" aria-label="Key project results">
+          {[
+            ["2,657 → 2,577", "FreshCart records"],
+            ["14,673", "QuickBite orders"],
+            ["Rs 809,220.15", "Verified revenue"],
+            ["Synthetic", "BankRisk AI data"],
+          ].map(([value, label]) => (
+            <div key={label} className="border-b border-r border-line px-3 py-3 text-center last:border-r-0 sm:border-b-0">
+              <p className="font-serif text-sm font-semibold text-ink sm:text-base">{value}</p>
+              <p className="mt-0.5 text-[10px] leading-tight text-ink-muted sm:text-xs">{label}</p>
+            </div>
+          ))}
+        </div>
 
         <div className="reveal-fade-delay mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link

@@ -1,0 +1,81 @@
+{
+  "verified": true,
+  "source": "https://github.com/agenticanalyst/Portfolio",
+  "slug": "portfolio-website",
+  "title": "Portfolio Website",
+  "subtitle": "Recruiter-Focused Next.js Portfolio",
+  "shortDescription": "A Next.js, React, TypeScript, and Tailwind CSS portfolio with verified project case studies, resume downloads, SEO metadata, and an email inquiry API.",
+  "tracks": ["software-engineering", "data-science"],
+  "layout": "fullstack",
+  "featured": false,
+  "classification": "listed",
+  "repoName": "Portfolio",
+  "repoUrl": "https://github.com/agenticanalyst/Portfolio",
+  "liveDemoUrl": "https://saurabh-sen-portfolio.vercel.app",
+  "techStack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Zod",
+    "Vercel"
+  ],
+  "overview": "This portfolio presents verified Data Science and Software Engineering work through structured project case studies, technical navigation, resume delivery, and a server-side contact API.",
+  "problemStatement": "A portfolio should communicate skills, evidence, and project scope without exposing unverified metrics or fabricating experience.",
+  "objectives": [
+    "Present Data Science and Software Engineering as two main career tracks.",
+    "Publish dynamic, SEO-friendly project case-study routes.",
+    "Protect and validate contact inquiries with server-side checks and spam controls.",
+    "Keep project metrics and technologies grounded in repository evidence."
+  ],
+  "proposedSolution": "The site uses Next.js App Router server components, reusable section components, JSON-backed project content, dynamic metadata, and a Resend-backed contact route.",
+  "architecture": {
+    "summary": "Static portfolio content is stored in typed TypeScript modules and JSON case-study records. Next.js renders the homepage and dynamic project routes, while API routes provide GitHub, resume, and contact functionality.",
+    "layers": [
+      {
+        "name": "Content Layer",
+        "components": ["content/profile.ts", "content/projects/*.json", "content/experience.ts"],
+        "description": "Stores verified personal, project, experience, skill, and certification data."
+      },
+      {
+        "name": "Presentation Layer",
+        "components": ["App Router pages", "Reusable components", "Tailwind CSS"],
+        "description": "Renders responsive sections and project case studies with the existing light editorial design."
+      },
+      {
+        "name": "API Layer",
+        "components": ["Contact API", "GitHub API", "Resume status API"],
+        "description": "Handles validated inquiries, public repository data, and resume availability."
+      }
+    ]
+  },
+  "workflow": [
+    "Typed content populates the homepage and project library.",
+    "Dynamic project routes resolve verified slugs and generate metadata.",
+    "The contact route validates input, applies honeypot and rate-limit protection, and sends email through a configured provider.",
+    "The resume route checks the public PDF before exposing download controls."
+  ],
+  "dataset": {
+    "summary": "No external dataset is used for the portfolio itself. Project data is maintained in typed source files and JSON records.",
+    "details": [
+      "Project claims are sourced from repository documentation and audit files.",
+      "Public GitHub repository data is fetched with fallback behavior."
+    ]
+  },
+  "implementation": [
+    "Next.js App Router and Server Components",
+    "Typed project and profile content",
+    "Dynamic case-study routes and sitemap",
+    "Honeypot and in-memory rate limiting for contact submissions"
+  ],
+  "limitations": [
+    "The contact rate limiter is process-local and resets with serverless instances.",
+    "Live GitHub data depends on public API availability.",
+    "The portfolio repository does not itself define Lighthouse scores for the deployed environment."
+  ],
+  "futureScope": [
+    "Add real project screenshots where repository documentation provides them.",
+    "Move contact rate limiting to durable infrastructure for distributed deployments.",
+    "Add credential links after verification."
+  ]
+}

@@ -18,7 +18,7 @@ export function Resume({ resumeAvailable }: ResumeProps) {
       className="border-t border-border bg-surface-muted px-6 py-16 sm:px-10 sm:py-20 lg:px-14"
     >
       <SectionHeader
-        index="10 / Resume Download"
+        index="08 / Resume Download"
         title="Curriculum Vitae"
         description="Download or inspect my resume in PDF format for Software Engineering, Data Science, AI Engineering, and Full Stack internship evaluations."
       />
