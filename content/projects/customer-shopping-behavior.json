@@ -1,0 +1,57 @@
+{
+  "verified": true,
+  "source": "https://github.com/agenticanalyst/Customer-Shopping_behavior",
+  "slug": "customer-shopping-behavior",
+  "title": "Customer Shopping Behavior Analysis",
+  "subtitle": "Excel, Python, MySQL & Tableau Retail Analytics",
+  "shortDescription": "End-to-end retail shopping behavior workflow spanning Excel cleaning, Python/Pandas EDA, MySQL business queries, and an interactive Tableau Public dashboard across categories, demographics, and payment methods.",
+  "tracks": ["data-science"],
+  "layout": "analytics",
+  "featured": false,
+  "classification": "listed",
+  "repoName": "Customer-Shopping_behavior",
+  "repoUrl": "https://github.com/agenticanalyst/Customer-Shopping_behavior",
+  "liveDemoUrl": "https://public.tableau.com/authoring/Tabbleaudashboards/Dashboard1#1",
+  "techStack": [
+    "Python",
+    "Pandas",
+    "NumPy",
+    "MySQL",
+    "Excel",
+    "Tableau",
+    "Jupyter"
+  ],
+  "overview": "Customer Shopping Behavior Analysis converts raw retail purchase records (`customer_shopping_behavior.csv`) through Excel cleaning, Pandas exploratory analysis (`Customer_shopping_behavior (1).ipynb`), MySQL queries (`SQl/analysis_quries.sql`), and a published Tableau dashboard (`Tabbleau dashboards.twb`).",
+  "problemStatement": "Retail transaction logs need structured cleaning and multi-angle slicing across categories, gender, age groups, payment methods, brands, locations, and monthly trends to support merchandising decisions.",
+  "objectives": [
+    "Clean raw shopping transaction data in Excel and Python.",
+    "Run SQL business queries in MySQL covering revenue, categories, brands, and payment methods.",
+    "Build an interactive Tableau dashboard visualizing demographic, location, and monthly sales trends."
+  ],
+  "architecture": {
+    "summary": "Sequential analytics workflow moving from raw CSV through Excel cleaning, Python/Pandas EDA in Jupyter, MySQL relational querying (`SQl/`), and Tableau Public visualization (`Tableau_dasboards/`).",
+    "layers": [
+      {
+        "name": "Data Cleaning (Excel & Data/)",
+        "components": ["customer_shopping_behavior.csv", "customer_shopping_behavior-clean.csv"],
+        "description": "Handles missing values, duplicate removal, and formatting."
+      },
+      {
+        "name": "Python EDA & MySQL (python/ & SQl/)",
+        "components": ["Customer_shopping_behavior (1).ipynb", "create_database.sql", "analysis_quries.sql"],
+        "description": "Performs feature engineering, groupby aggregations, and SQL business queries."
+      },
+      {
+        "name": "Tableau Dashboard (Tableau_dasboards/)",
+        "components": ["Tabbleau dashboards.twb", "Tableau Public Dashboard"],
+        "description": "Interactive views for sales by category, gender, age group, payment method, brand, location, and month."
+      }
+    ]
+  },
+  "dataProcessing": [
+    "Cleaned raw CSV into `customer_shopping_behavior-clean.csv` and `customer_shopping_cleaned.xls`, loaded into MySQL (`create_database.sql`), and queried via `analysis_quries.sql`."
+  ],
+  "limitations": [
+    "Exact dataset row counts and KPI revenue totals are not summarized as figures in the README and are omitted here."
+  ]
+}

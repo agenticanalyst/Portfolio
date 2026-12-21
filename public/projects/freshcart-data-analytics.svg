@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 210" width="500" height="210" fill="none">
+  <rect width="500" height="210" fill="#FAF8F5"/>
+  <defs>
+    <pattern id="grid-freshcart-data-analytics" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E6E2DC" stroke-width="0.6" stroke-opacity="0.75"/>
+    </pattern>
+  </defs>
+  <rect width="500" height="210" fill="url(#grid-freshcart-data-analytics)"/>
+  <text x="44" y="40" font-family="monospace" font-size="10.5" letter-spacing="1.2" fill="#7A2E3B">DATA SCIENCE · RETAIL BI</text>
+  <text x="44" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F1E1C">FreshCart Analytics Stack</text>
+  
+  <rect x="44" y="82" width="126" height="74" rx="6" fill="#FFFFFF" stroke="#E6E2DC" stroke-width="1.5"/>
+  <text x="56" y="102" font-family="monospace" font-size="10" fill="#5D5A55">SQL + PANDAS</text>
+  <rect x="56" y="112" width="102" height="10" rx="2" fill="#F7ECEE"/>
+  <rect x="56" y="128" width="84" height="10" rx="2" fill="#E6E2DC"/>
+  <path d="M170 119 L198 119" stroke="#7A2E3B" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <rect x="198" y="82" width="258" height="74" rx="6" fill="#FFFFFF" stroke="#7A2E3B" stroke-width="1.5"/>
+  <text x="212" y="102" font-family="monospace" font-size="10" fill="#7A2E3B">COHORT &amp; RFM KPI VIEW</text>
+  <rect x="212" y="132" width="18" height="14" rx="2" fill="#F7ECEE"/>
+  <rect x="238" y="122" width="18" height="24" rx="2" fill="#7A2E3B" fill-opacity="0.65"/>
+  <rect x="264" y="112" width="18" height="34" rx="2" fill="#7A2E3B"/>
+  <rect x="290" y="124" width="18" height="22" rx="2" fill="#7A2E3B" fill-opacity="0.5"/>
+  <rect x="330" y="114" width="110" height="10" rx="2" fill="#FAF8F5" stroke="#E6E2DC"/>
+  <rect x="330" y="132" width="88" height="10" rx="2" fill="#F7ECEE"/>
+
+</svg>

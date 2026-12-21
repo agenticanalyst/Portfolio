@@ -1,0 +1,94 @@
+{
+  "verified": true,
+  "source": "https://github.com/agenticanalyst/FreshCart-Data-Analytics",
+  "slug": "freshcart-analytics",
+  "title": "FreshCart Data Analytics",
+  "subtitle": "Retail Order Cleaning, SQL Reconciliation & Profitability Analysis",
+  "shortDescription": "LogicByte Data Analytics Internship Project 01 auditing 2,657 grocery order rows into 2,577 cleaned records, reconciling SQLite and Python revenue/profit totals (12.74% overall margin).",
+  "tracks": ["data-science"],
+  "layout": "analytics",
+  "featured": true,
+  "classification": "featured",
+  "repoName": "FreshCart-Data-Analytics",
+  "repoUrl": "https://github.com/agenticanalyst/FreshCart-Data-Analytics",
+  "liveDemoUrl": null,
+  "techStack": [
+    "Python",
+    "SQL",
+    "Pandas",
+    "SQLite",
+    "Excel"
+  ],
+  "dataAndScopeNote": "Built during the LogicByte Data Analytics Internship (Batch 011, Project 01) on supplied FreshCart order and product master datasets.",
+  "overview": "FreshCart Data Analytics transforms raw grocery retail order logs and product cost masters into a reconciled SQLite analytical database, an analysis-ready dataset with derived profit metrics, an Excel KPI workbook, and three summary charts.",
+  "problemStatement": "Raw FreshCart order extracts contained exact duplicate rows and blank quantity records, preventing trustworthy revenue, cost, and margin reporting across product categories and cities.",
+  "objectives": [
+    "Audit raw order records while preserving original source CSV files untouched.",
+    "Remove exact duplicates and invalid blank-quantity rows transparently.",
+    "Preserve the 12-column orders schema separately from derived cost and margin metrics (`order_analysis`).",
+    "Reconcile six analytical SQL queries in SQLite against Python notebook and Excel workbook totals."
+  ],
+  "architecture": {
+    "summary": "Raw order and product CSVs are audited and cleaned in Python (`FreshCart_Analysis_SaurabhSen.ipynb`), loaded into SQLite (`FreshCart_Project01.sqlite` with `products`, `orders`, and `order_analysis` tables), queried with six SQL scripts, and exported to Excel and PNG charts.",
+    "layers": [
+      {
+        "name": "Source Files",
+        "components": ["p1_freshcart_orders_raw.csv (2,657 rows, 12 cols)", "p1_products.csv"],
+        "description": "Original unmodified order and product master tables."
+      },
+      {
+        "name": "Cleaning & Validation",
+        "components": ["FreshCart_Cleaned_Orders_SaurabhSen.csv (2,577 rows)", "Validation_Summary.json"],
+        "description": "Removes 57 exact duplicates and 23 blank-quantity rows with full validation logging."
+      },
+      {
+        "name": "SQLite & Reporting",
+        "components": ["FreshCart_Project01.sqlite", "FreshCart_SQL_SaurabhSen.sql", "FreshCart_Analysis_SaurabhSen.xlsx", "3 Charts"],
+        "description": "Runs 6 SQL queries plus reconciliation checks and outputs monthly revenue/profit, category margin, and city cancellation charts."
+      }
+    ]
+  },
+  "dataset": {
+    "summary": "2,657 raw order rows (12 columns) joined with the FreshCart product master (`FreshCart_Products_Master.csv`).",
+    "details": [
+      "57 exact duplicate rows removed.",
+      "23 blank quantity rows removed.",
+      "2,577 final cleaned order records retained."
+    ]
+  },
+  "dataProcessing": [
+    "Maintained original 12-column `orders` table schema in SQLite (supporting both MySQL 8 and SQLite syntax).",
+    "Stored `cost_price` and derived profit/margin metrics separately in `order_analysis` and `FreshCart_Analysis_Ready_SaurabhSen.csv`."
+  ],
+  "results": {
+    "summary": "Verified reconciliation metrics documented in the repository README.txt:",
+    "metrics": [
+      {
+        "label": "Raw vs Cleaned Records",
+        "value": "2,657 → 2,577",
+        "context": "57 exact duplicates + 23 blank quantity rows removed"
+      },
+      {
+        "label": "Delivered Revenue",
+        "value": "Rs 809,220.15",
+        "context": "Verified across SQLite queries and Python notebook"
+      },
+      {
+        "label": "Delivered Profit",
+        "value": "Rs 103,087.15",
+        "context": "Computed from joined product cost_price"
+      },
+      {
+        "label": "Overall Profit Margin",
+        "value": "12.74%",
+        "context": "Delivered profit / delivered revenue"
+      }
+    ],
+    "deliverables": [
+      "SQLite database (`FreshCart_Project01.sqlite`) with products, orders, order_analysis",
+      "6 SQL queries + reconciliation checks (`FreshCart_SQL_SaurabhSen.sql`)",
+      "Reproducible Python notebook (`FreshCart_Analysis_SaurabhSen.ipynb`)",
+      "Excel analysis workbook & 3 PNG chart exports"
+    ]
+  }
+}

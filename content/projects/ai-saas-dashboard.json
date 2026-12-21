@@ -1,0 +1,82 @@
+{
+  "verified": true,
+  "source": "https://github.com/agenticanalyst/AI-SaaS-Dashboard",
+  "slug": "ai-saas-dashboard",
+  "title": "AI SaaS Dashboard",
+  "subtitle": "Full-Stack AI Workspace Platform with Django REST & React",
+  "shortDescription": "Containerized multi-app SaaS platform pairing a React 18 + Vite + Tailwind frontend with a Django 5 + DRF + SimpleJWT + PostgreSQL + Redis backend for AI prompt execution, credit accounting, and team management.",
+  "tracks": ["software-engineering"],
+  "layout": "fullstack",
+  "featured": true,
+  "classification": "featured",
+  "repoName": "AI-SaaS-Dashboard",
+  "repoUrl": "https://github.com/agenticanalyst/AI-SaaS-Dashboard",
+  "liveDemoUrl": null,
+  "techStack": [
+    "React",
+    "Django",
+    "Django REST Framework",
+    "PostgreSQL",
+    "Redis",
+    "JWT",
+    "Docker",
+    "Tailwind CSS"
+  ],
+  "overview": "AI SaaS Dashboard is a full-stack web platform combining a Vite + React 18 client application (with protected routes, AI workspace tools, notifications, billing/pricing views, and Recharts analytics) and a modular Django 5 REST backend backed by PostgreSQL, Redis, and Docker Compose.",
+  "problemStatement": "AI product workspaces require structured multi-tenant separation across user accounts, team administration, credit deduction on prompt execution, OpenAPI documentation, and reliable JWT refresh flows.",
+  "objectives": [
+    "Architect modular Django REST Framework apps covering users, projects, AI execution, dashboard metrics, notifications, and teams.",
+    "Implement JWT access/refresh authentication with automatic refresh-once handling on 401 responses.",
+    "Expose OpenAPI Swagger and ReDoc documentation via drf-spectacular.",
+    "Package PostgreSQL, Redis, and Django with Docker Compose and Render IaC deployment config."
+  ],
+  "architecture": {
+    "summary": "Two-part repository separating the React 18 Vite frontend (proxying `/api/*` to port 8000 in development) from the Django 5 backend (`nexus-ai-django-backend-production/backend/`) running six domain apps over PostgreSQL and Redis.",
+    "layers": [
+      {
+        "name": "React 18 Frontend (ai-saas-dashboard-frontend/)",
+        "components": ["AuthContext & ThemeContext", "AIWorkspace.jsx", "Dashboard.jsx", "Projects.jsx", "Billing.jsx", "Notifications.jsx"],
+        "description": "SPA with dark/light theme persistence, Axios client, React Router protected routes, and Recharts usage visualizations."
+      },
+      {
+        "name": "Django 5 + DRF API (apps/)",
+        "components": ["users", "projects", "ai_module", "dashboard", "notifications", "teams", "drf-spectacular"],
+        "description": "Provides JWT endpoints (SimpleJWT), AI prompt execution with credit deduction, CORS, throttling, and Swagger/ReDoc."
+      },
+      {
+        "name": "Infrastructure & Storage",
+        "components": ["PostgreSQL", "Redis", "Docker & docker-compose.yml", "Gunicorn + WhiteNoise", "render.yaml"],
+        "description": "Containerized database/cache stack with Render deployment blueprint and Postman collection."
+      }
+    ]
+  },
+  "databaseDesign": {
+    "summary": "PostgreSQL relational database configured via `dj-database-url` and `psycopg2-binary`, paired with Redis (`redis==8.2.0`) across six modular Django apps.",
+    "tables": [
+      { "name": "users", "columns": ["id", "email", "password_hash", "profile"], "purpose": "Account registration, login, JWT token rotation, and password updates." },
+      { "name": "projects & teams", "columns": ["id", "name", "owner_id", "team_members"], "purpose": "Workspace and team administration resources." },
+      { "name": "ai_module & dashboard", "columns": ["id", "user_id", "prompt", "credits_used", "created_at"], "purpose": "AI prompt execution, credit deduction, and aggregated usage telemetry." },
+      { "name": "notifications", "columns": ["id", "user_id", "message", "is_read", "created_at"], "purpose": "User notification feed." }
+    ]
+  },
+  "apiDocumentation": {
+    "summary": "Documented via `drf-spectacular` at `/api/docs/` (Swagger UI) and `/api/redoc/`, plus an included Postman collection (`nexus_ai_postman_collection.json`).",
+    "endpoints": [
+      { "method": "POST", "path": "/api/v1/users/token/refresh/", "purpose": "Refresh expired JWT access token (used in client refresh-once flow)." },
+      { "method": "GET", "path": "/api/docs/", "purpose": "Interactive OpenAPI Swagger UI documentation." },
+      { "method": "GET", "path": "/api/redoc/", "purpose": "ReDoc API reference." }
+    ]
+  },
+  "implementation": [
+    "Frontend stores access and refresh tokens (`cortex-access-token`, `cortex-refresh-token`) and redirects to `/login` if refresh fails.",
+    "Backend includes `pytest` and `pytest-django` in requirements alongside Gunicorn and WhiteNoise for production static serving."
+  ],
+  "results": {
+    "summary": "Full modular frontend and containerized Django + PostgreSQL + Redis backend implemented in the repository with Docker Compose, Render blueprint (`render.yaml`), and Postman API collection.",
+    "deliverables": [
+      "React 18 + Vite + Tailwind frontend",
+      "6-app Django 5 + DRF backend",
+      "Docker Compose + Render IaC + Postman collection"
+    ]
+  }
+}

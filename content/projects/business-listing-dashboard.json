@@ -1,0 +1,79 @@
+{
+  "verified": true,
+  "source": "https://github.com/agenticanalyst/business-listing-dashboard",
+  "slug": "business-listing-dashboard",
+  "title": "Business Listing Dashboard",
+  "subtitle": "Full-Stack Directory & Aggregation Platform with FastAPI, MySQL & React",
+  "shortDescription": "Full-stack business directory collecting regional listings via Python scrapers, storing them in MySQL via SQLAlchemy, and serving aggregated city, category, and source analytics to a React + TypeScript + Recharts dashboard.",
+  "tracks": ["software-engineering", "data-science"],
+  "layout": "fullstack",
+  "featured": false,
+  "classification": "listed",
+  "repoName": "business-listing-dashboard",
+  "repoUrl": "https://github.com/agenticanalyst/business-listing-dashboard",
+  "liveDemoUrl": null,
+  "techStack": [
+    "Python",
+    "FastAPI",
+    "SQLAlchemy",
+    "MySQL",
+    "Pandas",
+    "React",
+    "TypeScript",
+    "Vite",
+    "Recharts",
+    "Tailwind CSS"
+  ],
+  "overview": "Business Listing Dashboard is a full-stack directory and analytics application combining Python category scrapers (cafes, gyms, hospitals, hotels, restaurants), CSV merging and cleaning scripts, a MySQL `listing_master` database, a FastAPI + SQLAlchemy backend, and a React + TypeScript + Recharts dashboard.",
+  "problemStatement": "Regional business directory data gathered across separate category sources contains duplicates and inconsistent city/category labels, requiring centralized MySQL persistence and interactive visual exploration.",
+  "objectives": [
+    "Collect and merge multi-category business CSVs using Python (`merge_csv.py`, `insert_data.py`).",
+    "Persist normalized records inside a MySQL `listing_master` table via SQLAlchemy and PyMySQL.",
+    "Expose filtered listing and aggregation endpoints via FastAPI.",
+    "Visualize total listings, city counts, category counts, and source counts in React with Recharts."
+  ],
+  "architecture": {
+    "summary": "Python ingestion scripts load scraped CSVs into MySQL (`listing_master`), FastAPI (`backend/main.py`) exposes listing and count endpoints, and the Vite + React + TypeScript frontend renders search, filters, and Recharts breakdowns.",
+    "layers": [
+      {
+        "name": "Scraping & Ingestion (backend/)",
+        "components": ["cafe_scraper.py", "gym_scraper.py", "hospital_scraper.py", "hotels_scraper.py", "merge_csv.py", "insert_data.py"],
+        "description": "Gathers regional business records (e.g., Jabalpur and Bhopal CSVs), deduplicates, and loads into MySQL."
+      },
+      {
+        "name": "FastAPI + MySQL Layer (backend/)",
+        "components": ["main.py", "database.py", "models.py", "SQLAlchemy", "PyMySQL"],
+        "description": "Serves listings and city/category/source aggregations backed by `listing_master`."
+      },
+      {
+        "name": "React + TypeScript Dashboard (frontend/)",
+        "components": ["React 19 + Vite", "TypeScript", "Recharts", "Tailwind CSS"],
+        "description": "Interactive search, filtering, and Recharts city, category, and source visualizations."
+      }
+    ]
+  },
+  "databaseDesign": {
+    "summary": "MySQL relational schema (`databse/buisness_dasboard_listing_master.sql`) centered on `listing_master`.",
+    "tables": [
+      {
+        "name": "listing_master",
+        "columns": ["id", "business_name", "category", "city", "address", "phone", "source", "created_at"],
+        "purpose": "Stores consolidated business directory listings across cities, categories, and data sources."
+      }
+    ]
+  },
+  "apiDocumentation": {
+    "summary": "FastAPI REST endpoints defined in `backend/main.py` and documented in the repository README:",
+    "endpoints": [
+      { "method": "GET", "path": "/listings", "purpose": "Retrieve business listings with search and filtering." },
+      { "method": "GET", "path": "/stats", "purpose": "Retrieve summary counts (total listings, cities, categories)." },
+      { "method": "GET", "path": "/city-count", "purpose": "Aggregate business counts grouped by city." },
+      { "method": "GET", "path": "/category-count", "purpose": "Aggregate business counts grouped by category." },
+      { "method": "GET", "path": "/source-count", "purpose": "Aggregate business counts grouped by collection source." }
+    ]
+  },
+  "challenges": [
+    "Deduplicating and normalizing scraped records across multiple city and category CSV files.",
+    "Connecting FastAPI and SQLAlchemy cleanly to MySQL and serving aggregated counts to Recharts."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "verified": true,
+  "source": "https://github.com/agenticanalyst/Smart-student-Success-predictor",
+  "slug": "smart-student-success-predictor",
+  "title": "Smart Student Success Predictor",
+  "subtitle": "Comparative Classification & EDA for Academic Performance",
+  "shortDescription": "Exploratory data analysis and supervised classification pipeline comparing Logistic Regression, Decision Tree, Random Forest, and K-Nearest Neighbors on student behavioral and academic factors.",
+  "tracks": ["data-science"],
+  "layout": "analytics",
+  "featured": false,
+  "classification": "listed",
+  "repoName": "Smart-student-Success-predictor",
+  "repoUrl": "https://github.com/agenticanalyst/Smart-student-Success-predictor",
+  "liveDemoUrl": null,
+  "techStack": [
+    "Python",
+    "Pandas",
+    "NumPy",
+    "Scikit-learn",
+    "Matplotlib",
+    "Seaborn",
+    "Jupyter"
+  ],
+  "overview": "Smart Student Success Predictor (`python/predicting-academic-success-eda-rf-dt-knn-lr.ipynb`) explores educational, behavioral, and lifestyle attributes from `train.csv` to compare four classification algorithms for predicting student academic success.",
+  "problemStatement": "Educational institutions benefit from identifying students who may need early academic support by examining how attendance, study habits, sleep, and prior scores relate to final performance.",
+  "objectives": [
+    "Clean and audit student academic and behavioral records (`train.csv`).",
+    "Visualize feature distributions, correlations, and class balance using Matplotlib and Seaborn.",
+    "Train and compare Logistic Regression, Decision Tree, Random Forest, and K-Nearest Neighbors (KNN) classifiers."
+  ],
+  "architecture": {
+    "summary": "Notebook-based Data Science pipeline (`predicting-academic-success-eda-rf-dt-knn-lr.ipynb`) loading `train.csv` through cleaning, EDA visualizations, preprocessing, model comparison, and confusion-matrix inspection.",
+    "layers": [
+      {
+        "name": "Dataset & Cleaning",
+        "components": ["train.csv", "Missing Value & Duplicate Handling"],
+        "description": "Audits student demographic, study-hour, attendance, sleep, and score fields."
+      },
+      {
+        "name": "EDA & Visualizations",
+        "components": ["Matplotlib", "Seaborn", "Box/Violin/Pair Plots", "Correlation Heatmap"],
+        "description": "Inspects distributions, outliers, and inter-feature correlations."
+      },
+      {
+        "name": "Model Comparison (Scikit-learn)",
+        "components": ["Logistic Regression", "Decision Tree", "Random Forest", "KNN"],
+        "description": "Trains and evaluates four classification algorithms using accuracy, precision, recall, F1, and confusion matrices."
+      }
+    ]
+  },
+  "dataset": {
+    "summary": "Student academic and behavioral dataset (`train.csv`) including study hours, attendance percentage, sleep hours, previous scores, family support, internet usage, extracurricular activities, and assignment completion.",
+    "details": [
+      "Target: Final academic performance / success classification."
+    ]
+  },
+  "dataProcessing": [
+    "Handled missing values, removed duplicate records, encoded categorical variables, and applied train-test splitting and feature scaling."
+  ],
+  "modelDevelopment": [
+    "Trained Logistic Regression, Decision Tree, Random Forest, and K-Nearest Neighbors (KNN) classifiers in Scikit-learn."
+  ],
+  "modelEvaluation": "Evaluated with Accuracy, Precision, Recall, F1 Score, Confusion Matrix, and Classification Report inside the notebook; numerical scores are not summarized in the repository README and are therefore omitted.",
+  "limitations": [
+    "Exact test accuracy figures are not documented in the repository README.",
+    "Implemented as an offline Jupyter notebook without a web API or deployed interface."
+  ]
+}

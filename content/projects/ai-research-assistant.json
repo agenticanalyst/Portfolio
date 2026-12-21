@@ -1,0 +1,59 @@
+{
+  "verified": true,
+  "source": "https://github.com/agenticanalyst/AI-Research-Assistant",
+  "slug": "ai-research-assistant",
+  "title": "AI Research Assistant",
+  "subtitle": "Workflow-Automated Research Agent with n8n & Groq LLM",
+  "shortDescription": "Automated AI research assistant built with n8n workflow orchestration and Groq LLM featuring conversational memory, calculator tooling, Wikipedia lookup, and external HTTP API requests.",
+  "tracks": ["software-engineering", "data-science"],
+  "layout": "ai",
+  "featured": false,
+  "classification": "listed",
+  "repoName": "AI-Research-Assistant",
+  "repoUrl": "https://github.com/agenticanalyst/AI-Research-Assistant",
+  "liveDemoUrl": null,
+  "techStack": [
+    "Groq LLM",
+    "n8n",
+    "Conversational Memory",
+    "Wikipedia Integration",
+    "Calculator Tool",
+    "HTTP APIs"
+  ],
+  "overview": "AI Research Assistant is a workflow-automated research agent defined in n8n (`My workflow 2.json`) and powered by Groq LLM inference. It equips a chat assistant with context-aware conversational memory and external tools for mathematical calculations, Wikipedia retrieval, and HTTP API requests.",
+  "problemStatement": "Basic stateless LLM prompts cannot verify arithmetic, retain multi-turn research context, or query live encyclopedic and external web endpoints on demand.",
+  "objectives": [
+    "Orchestrate a multi-tool AI assistant workflow inside n8n.",
+    "Connect Groq LLM inference with context-aware conversational memory.",
+    "Enable deterministic tool usage across a calculator tool, Wikipedia integration, and HTTP requests."
+  ],
+  "architecture": {
+    "summary": "n8n workflow (`My workflow 2.json`) connects a chat trigger and context-aware memory buffer to a Groq LLM agent node equipped with Calculator, Wikipedia, and HTTP Request tools.",
+    "layers": [
+      {
+        "name": "Orchestration & Memory (n8n)",
+        "components": ["My workflow 2.json", "Chat Trigger", "Context-Aware Memory"],
+        "description": "Manages conversational state across user research turns."
+      },
+      {
+        "name": "Reasoning Engine",
+        "components": ["Groq LLM"],
+        "description": "Selects and invokes external tools or synthesizes answers."
+      },
+      {
+        "name": "Tool Integrations",
+        "components": ["Wikipedia Integration", "Calculator Tool", "HTTP Request Node"],
+        "description": "Grounds factual lookups, arithmetic, and third-party API queries."
+      }
+    ]
+  },
+  "workflow": [
+    "1. User submits a research prompt into the n8n chat interface.",
+    "2. Conversational memory supplies prior turn context to the Groq LLM agent.",
+    "3. The agent invokes the Wikipedia tool, Calculator tool, or HTTP Request node as needed before returning the synthesized reply."
+  ],
+  "limitations": [
+    "Repository contains the exported n8n workflow JSON (`My workflow 2.json`) and screenshot rather than a standalone Python/Node test suite.",
+    "No benchmark accuracy metrics are published in the repository."
+  ]
+}

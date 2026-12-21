@@ -1,0 +1,117 @@
+{
+  "verified": true,
+  "source": "https://github.com/agenticanalyst/QuickBite-Data-Analytics & LogicByte Batch 011 Project 02 process report",
+  "slug": "quickbite-delivery-analytics",
+  "title": "QuickBite",
+  "subtitle": "Food Delivery Operations & Customer Retention Analysis",
+  "shortDescription": "End-to-end operational analytics across 14,673 food delivery orders (four relational tables) examining delivery lateness, cancellations, city-hour bottlenecks, and cohort repeat behavior.",
+  "tracks": ["data-science"],
+  "layout": "analytics",
+  "featured": true,
+  "classification": "featured",
+  "repoName": "QuickBite-Data-Analytics",
+  "repoUrl": "https://github.com/agenticanalyst/QuickBite-Data-Analytics",
+  "liveDemoUrl": null,
+  "techStack": [
+    "Python",
+    "Pandas",
+    "NumPy",
+    "Matplotlib",
+    "SQL",
+    "SQLite",
+    "Excel",
+    "Jupyter"
+  ],
+  "dataAndScopeNote": "QuickBite is a fictional food-delivery platform and the supplied sample covers 1 January to 30 June 2026 (LogicByte Data Analytics Internship, Batch 011, Project 02). Observed lateness and coupon repeat-rate comparisons are descriptive associations, not causal findings.",
+  "overview": "Built for the LogicByte Data Analytics Internship (Batch 011, Project 02), this project audits four relational datasets (orders, customers, restaurants, riders) covering 14,673 orders to measure delivery performance, cancellation causes, city-hour peak delays, and monthly customer cohort retention.",
+  "problemStatement": "Operations teams lacked clarity on where deliveries miss promised times, which factors drive order cancellations, and how first-order delivery delays or introductory coupons relate to repeat customer retention.",
+  "objectives": [
+    "Audit all four source tables for duplicates, primary-key uniqueness, foreign-key integrity, and missing values without fabricating or imputing timestamps or rider IDs.",
+    "Build a cleaned 21-column orders table with clearly defined delivery duration, lateness flags, and net revenue.",
+    "Query delivery speed, cancellation share, vehicle performance, restaurant metrics, and coupon cohorts in SQLite.",
+    "Quantify monthly customer cohort retention and repeat rates across first-order lateness and QUICK50 coupon usage."
+  ],
+  "architecture": {
+    "summary": "Four raw CSV tables (`p2_orders.csv`, `p2_customers.csv`, `p2_restaurants.csv`, `p2_riders.csv`) pass through Python audit and cleaning in Jupyter, load into a four-table SQLite relational database for eight SQL queries, and feed a 14-sheet Excel workbook and seven Matplotlib visualizations.",
+    "layers": [
+      {
+        "name": "Raw Relational CSVs",
+        "components": ["p2_orders.csv (14,673)", "p2_customers.csv (3,200)", "p2_restaurants.csv (180)", "p2_riders.csv (220)"],
+        "description": "Source fact and lookup tables across six Indian cities."
+      },
+      {
+        "name": "Python Audit & Cleaning",
+        "components": ["QuickBite_Analysis_SaurabhSen.ipynb", "QuickBite_Orders_Clean_SaurabhSen.csv"],
+        "description": "Preserves NULLs for blank timestamps/riders, validates joins (14,673 rows unchanged), and computes 5 derived fields."
+      },
+      {
+        "name": "SQLite & Excel Reporting",
+        "components": ["QuickBite_Analysis_SaurabhSen.sqlite", "8 SQL Queries", "14-Sheet Excel Workbook", "7 Charts"],
+        "description": "Delivers cohort retention tables, city-hour late-rate heatmaps, and executive recommendations."
+      }
+    ]
+  },
+  "dataset": {
+    "summary": "14,673 orders from 1 January to 30 June 2026 joined across 3,200 customers, 180 restaurants, and 220 riders across Bengaluru, Chennai, Delhi, Hyderabad, Mumbai, and Pune.",
+    "details": [
+      "13,436 Delivered orders and 1,237 Cancelled orders (8.4% cancellation rate).",
+      "1,278 blank delivered_time rows (1,237 cancelled + 41 delivered) and 494 blank rider_id rows (all 'Rider not found' cancellations) were preserved as NULL with nothing imputed.",
+      "17 delivered orders with zero or negative elapsed duration were retained with delivery_minutes and is_late set to NULL, leaving 13,378 measurable deliveries."
+    ]
+  },
+  "dataProcessing": [
+    "Confirmed zero exact duplicate rows and zero unmatched customer, restaurant, or rider IDs.",
+    "Derived 5 schema columns: order_month, order_hour, delivery_minutes, is_late (delivery_minutes > promised_minutes), and net_revenue (0 for cancelled).",
+    "Used LEFT JOIN on riders so orders with NULL rider_id are retained accurately in SQL."
+  ],
+  "results": {
+    "summary": "Key verified operational and cohort metrics recalculated directly from the cleaned dataset and SQL outputs:",
+    "metrics": [
+      {
+        "label": "Total Orders",
+        "value": "14,673 (13,436 Delivered)",
+        "context": "1,237 cancelled (8.4% cancellation rate)"
+      },
+      {
+        "label": "Average Delivery Time",
+        "value": "33.4 minutes",
+        "context": "Measured across 13,378 valid delivered orders"
+      },
+      {
+        "label": "Overall Late Rate",
+        "value": "43.3%",
+        "context": "Bengaluru 55.2% (highest) to Hyderabad 32.7% (lowest)"
+      },
+      {
+        "label": "Customer Repeat Rate",
+        "value": "75.9% (2,378 / 3,135)",
+        "context": "Customers with a delivered order placing at least one later order"
+      },
+      {
+        "label": "First-Order Lateness Association",
+        "value": "68.3% vs 81.7%",
+        "context": "Late first-order repeat rate vs on-time first-order (association, not causal)"
+      },
+      {
+        "label": "QUICK50 Coupon Association",
+        "value": "70.7% vs 77.7%",
+        "context": "QUICK50 first-order repeat rate vs non-QUICK50 (association, not causal)"
+      }
+    ],
+    "deliverables": [
+      "Executed Jupyter Notebook (QuickBite_Analysis_SaurabhSen.ipynb)",
+      "8 SQL analytical queries + SQLite database (QuickBite_SQL_Analysis_SaurabhSen.sql)",
+      "14-sheet Excel workbook (QuickBite_Analysis_SaurabhSen.xlsx)",
+      "7 exported Matplotlib charts + Process Report (.docx)"
+    ]
+  },
+  "limitations": [
+    "Lateness and coupon repeat-rate differences are observational associations, not causal proof.",
+    "58 delivered orders lack usable duration timestamps and 38.3% of delivered orders lack customer ratings.",
+    "No distance, weather, or live rider-supply tables exist in the supplied data."
+  ],
+  "futureScope": [
+    "Use a fixed 30-day repeat window and statistical significance tests controlling for city and order hour.",
+    "Split no-coupon and SAVE20 groups cleanly in coupon cohort comparisons."
+  ]
+}

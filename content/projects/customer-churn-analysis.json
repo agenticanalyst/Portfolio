@@ -1,0 +1,64 @@
+{
+  "verified": true,
+  "source": "https://github.com/agenticanalyst/Data-analytics-projects",
+  "slug": "customer-churn-analysis",
+  "title": "Customer Churn Analysis",
+  "subtitle": "SQLite & Python Exploratory Retention Analytics",
+  "shortDescription": "Customer churn and retention analysis extracting subscription records from SQLite into Python for data cleaning, feature engineering, escalation analysis, and business KPI visualization.",
+  "tracks": ["data-science"],
+  "layout": "analytics",
+  "featured": false,
+  "classification": "listed",
+  "repoName": "Data-analytics-projects",
+  "repoUrl": "https://github.com/agenticanalyst/Data-analytics-projects",
+  "liveDemoUrl": null,
+  "techStack": [
+    "Python",
+    "Pandas",
+    "NumPy",
+    "SQLite",
+    "Matplotlib",
+    "Seaborn",
+    "Jupyter"
+  ],
+  "overview": "Customer Churn Analysis (`churn_analysis.ipynb`) connects to a SQLite database (`customer_churn (1).db`) to clean customer subscription records, engineer retention features, and analyze how plan types, contract durations, monthly trends, and customer escalations relate to churn.",
+  "problemStatement": "Subscription businesses need clear visibility into which plan types, contract structures, and support escalation patterns correspond to elevated customer churn.",
+  "objectives": [
+    "Extract structured customer subscription tables directly from SQLite into Pandas.",
+    "Clean inconsistent values, standardize column names, convert data types, and handle missing entries.",
+    "Analyze churn across plan types, contract types, monthly trends, and customer escalations."
+  ],
+  "architecture": {
+    "summary": "SQLite-backed analytical notebook (`churn_analysis.ipynb`) pulling records from `customer_churn (1).db` into Pandas for cleaning, feature engineering, correlation heatmaps, and retention KPI charts.",
+    "layers": [
+      {
+        "name": "SQLite Source",
+        "components": ["customer_churn (1).db"],
+        "description": "Stores customer subscription, plan, contract, and escalation records."
+      },
+      {
+        "name": "Cleaning & Feature Engineering",
+        "components": ["Pandas", "NumPy"],
+        "description": "Standardizes types, handles nulls, and derives segmentation attributes."
+      },
+      {
+        "name": "Exploratory Retention Views",
+        "components": ["Matplotlib", "Seaborn"],
+        "description": "Produces monthly churn trends, plan/contract breakdowns, escalation comparisons, and correlation heatmaps."
+      }
+    ]
+  },
+  "dataset": {
+    "summary": "Customer subscription database stored in `customer_churn (1).db` inside the repository.",
+    "details": [
+      "Covers overall churn, plan type, contract type, monthly churn trends, and customer escalation counts."
+    ]
+  },
+  "dataProcessing": [
+    "Imported tables from SQLite, renamed columns, removed unnecessary fields, fixed inconsistent categorical values, converted types, and handled missing values."
+  ],
+  "limitations": [
+    "Repository focuses on exploratory data analysis and SQLite extraction rather than a deployed ML scoring service; no summary churn percentages are documented in the README.",
+    "Duplicate repository `Churn-sales-analysis` mirrors the same notebook and database and is therefore excluded to avoid duplication."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "verified": true,
+  "source": "https://github.com/agenticanalyst/Healthcare-Demand-Forecasting-Planning-Intelligence-System",
+  "slug": "healthcare-demand-forecasting",
+  "title": "HospitalOps AI",
+  "subtitle": "Healthcare Demand Forecasting & Planning Intelligence System",
+  "shortDescription": "End-to-end synthetic healthcare demand forecasting, PySpark aggregation, resource capacity estimation, four-agent LangGraph orchestration, local RAG SOP retrieval, and five-page Streamlit dashboard.",
+  "tracks": ["data-science", "software-engineering"],
+  "layout": "ai",
+  "featured": true,
+  "classification": "featured",
+  "repoName": "Healthcare-Demand-Forecasting-Planning-Intelligence-System",
+  "repoUrl": "https://github.com/agenticanalyst/Healthcare-Demand-Forecasting-Planning-Intelligence-System",
+  "liveDemoUrl": null,
+  "techStack": [
+    "Python",
+    "PySpark",
+    "Pandas",
+    "NumPy",
+    "Matplotlib",
+    "Seaborn",
+    "Plotly",
+    "Streamlit",
+    "LangGraph",
+    "Ollama (Llama 3.2 1B)",
+    "Nomic Embeddings"
+  ],
+  "dataAndScopeNote": "Built entirely on synthetic data (100,000 generated records for four fictional Pune hospitals, 2024 to December 2026). Not a clinical decision support system, not validated for real hospital use, not deployed in any hospital, and not production-ready. Hospital capacities and staffing ratios are illustrative assumptions only.",
+  "overview": "HospitalOps AI is an educational healthcare operations intelligence project combining synthetic data generation, PySpark weekly aggregation, 13-week demand forecasting, illustrative resource planning, a four-agent LangGraph workflow, a local RAG knowledge assistant over an educational SOP document, and a five-page Streamlit dashboard running locally without a dedicated GPU.",
+  "problemStatement": "Hospital operations teams must plan ahead across outpatient visits, inpatient admissions, laboratory workloads, and staffing constraints using fragmented demand signals and manual operating procedure lookups.",
+  "objectives": [
+    "Build a reproducible PySpark pipeline ingesting 100,000 synthetic healthcare records and aggregating weekly metrics per hospital.",
+    "Explore demand seasonality and service-line correlations across OPD visits, admissions, laboratory tests, and billing.",
+    "Forecast four targets over a 13-week horizon using Seasonal Naive, Exponential Smoothing (ETS), and Fourier Regression.",
+    "Translate forecasts into illustrative bed, doctor, and laboratory technician estimates with shortage alerts.",
+    "Orchestrate Demand, Bed Management, Staff Scheduling, and Lab Operations agents via LangGraph with conditional routing to human review.",
+    "Provide source-referenced answers from an educational SOP document via a local Ollama RAG assistant."
+  ],
+  "proposedSolution": "Decouples an offline PySpark-to-CSV data and forecasting pipeline from a multi-agent LangGraph decision engine, a local RAG retriever over a six-section SOP, and an interactive five-page Streamlit interface.",
+  "architecture": {
+    "summary": "Core analytics flow runs from synthetic data generation through PySpark processing, weekly aggregation (616 hospital-week records), forecasting models, resource estimation, four specialized agents, and LangGraph conditional routing, supported by a local JSON-backed RAG knowledge base and Llama 3.2 1B.",
+    "layers": [
+      {
+        "name": "Data Engineering (src/)",
+        "components": ["generate_dataset.py", "data_ingestion.py", "weekly_aggregation.py", "eda_analysis.py"],
+        "description": "Generates 100,000 synthetic records, cleans with PySpark, aggregates 616 weekly hospital records, and exports via Pandas to CSV."
+      },
+      {
+        "name": "Forecasting & Resource Planning (src/)",
+        "components": ["seasonal_naive.py", "ets_forecasting.py", "fourier_forecasting.py", "resource_planning.py"],
+        "description": "Produces 13-week forecasts for OPD, admissions, lab tests, and billing, then applies illustrative capacity ratios."
+      },
+      {
+        "name": "Multi-Agent & LangGraph Layer (agents/)",
+        "components": ["demand_agent.py", "bed_agent.py", "staff_agent.py", "lab_agent.py", "langgraph_orchestrator.py"],
+        "description": "Executes four agents sequentially over shared state, runs a decision engine, and routes shortages to human review alerts."
+      },
+      {
+        "name": "Local RAG & AI Advisor (Rag/ & AI/)",
+        "components": ["ollama_embeddings.py", "vector_database.json", "semantic_retriever.py", "answer_validator.py", "operations_advisor.py"],
+        "description": "Embeds six SOP sections with nomic-embed-text, retrieves grounded chunks, and appends supplementary Llama 3.2 1B commentary."
+      },
+      {
+        "name": "Dashboard Surface (dashboards/)",
+        "components": ["app.py (5 Streamlit pages)"],
+        "description": "Presents Executive Overview, Demand Forecasting, Hospital Comparison, Resource Planning, and Model Performance."
+      }
+    ]
+  },
+  "workflow": [
+    "1. PySpark ingests 100,000 synthetic records (4 fictional Pune hospitals, 2024–Dec 2026) and outputs 616 weekly aggregate rows via Pandas to CSV.",
+    "2. Forecasting scripts compute 13-week projections using Seasonal Naive, Exponential Smoothing (ETS), and Fourier Regression.",
+    "3. Resource planning estimates beds (3-day average stay, 85% utilization), doctors (25 OPD/day, 6 days/week), and lab technicians (40 tests/day) with a 15% buffer against illustrative hospital capacities.",
+    "4. LangGraph orchestrates Demand, Bed, Staff, and Lab agents over shared state and routes any detected shortage to a human review workflow.",
+    "5. Agentic Operations Assistant uses keyword-based routing to combine agent outputs with semantic SOP retrieval (6 chunks) and refuses unsupported clinical or emergency topics."
+  ],
+  "dataset": {
+    "summary": "100,000 synthetic healthcare records covering four fictional Pune hospitals from 2024 to December 2026, aggregated into 616 hospital-week rows (4 hospitals × 154 weeks).",
+    "details": [
+      "Targets: OPD Visits, Admissions, Laboratory Tests, Total Billing.",
+      "Contains zero real patient records and zero personal information.",
+      "Spark output is saved through Pandas to CSV because PyArrow Parquet is restricted in the Windows development environment."
+    ]
+  },
+  "dataProcessing": [
+    "PySpark ingestion cleans and validates synthetic daily records before weekly hospital-level grouping.",
+    "Illustrative hospital capacities (beds/doctors/technicians): Hospital 01 (25/3/4), Hospital 02 (22/3/3), Hospital 03 (18/2/2), Hospital 04 (15/2/2).",
+    "SOP ingestion loads one six-section educational text file into six section-aware chunks embedded via Nomic embeddings into Rag/embeddings/vector_database.json."
+  ],
+  "modelDevelopment": [
+    "Seasonal Naive baseline repeating values from the prior seasonal cycle.",
+    "Exponential Smoothing (ETS) modeling level, trend, and seasonal components.",
+    "Fourier Regression modeling seasonality with trigonometric terms.",
+    "Prophet was not executed because CmdStan was blocked by Windows security restrictions in the development environment."
+  ],
+  "modelEvaluation": "Forecasting models are compared using MAE, RMSE, MAPE, and Forecast Bias. The evaluation protocol—a training-only rolling-origin backtest with the final 13 weeks held out and evaluated once—is being finalised after correcting an earlier leakage in the backtest window; therefore no accuracy or error figures are displayed.",
+  "challenges": [
+    "Separating held-out evaluation windows cleanly from rolling backtest selection.",
+    "Windows security restrictions blocking CmdStan (Prophet) and PyArrow Parquet.",
+    "Running local LLM generation (Llama 3.2 1B) and embeddings without a dedicated GPU while keeping Python metrics authoritative."
+  ],
+  "solutions": [
+    "Converted Spark DataFrames via Pandas to CSV to maintain a reproducible local pipeline.",
+    "Kept Python metrics authoritative in the AI Operations Advisor, treating LLM text strictly as supplementary commentary with synthetic-data disclosures.",
+    "Enforced refusal rules for emergency, clinical, and unsupported SOP queries."
+  ],
+  "results": {
+    "summary": "Core data pipeline (100,000 synthetic rows -> 616 weekly records), four-agent LangGraph orchestration (4/4 successful agents in development run), six-chunk RAG pipeline, five keyword-routed assistant test queries, and five-page Streamlit dashboard are implemented. Accuracy numbers are intentionally omitted pending completion of the corrected rolling backtest.",
+    "deliverables": [
+      "PySpark ingestion & weekly aggregation pipeline (src/)",
+      "Seasonal Naive, ETS & Fourier 13-week forecasting modules",
+      "LangGraph 4-agent orchestrator (agents/langgraph_orchestrator.py)",
+      "Local Ollama RAG SOP assistant (Rag/)",
+      "Five-page Streamlit operational dashboard (dashboards/app.py)"
+    ]
+  },
+  "limitations": [
+    "Synthetic data only; does not reflect real hospital behavior and is not clinically validated.",
+    "Forecast accuracy figures are withheld until the corrected training-only rolling backtest finishes.",
+    "RAG answer validator checks lexical overlap rather than semantic entailment, and a 1B model can still hallucinate.",
+    "Agentic Operations Assistant uses keyword-based intent routing rather than autonomous LLM planning.",
+    "Knowledge base covers a single six-section educational SOP stored in a local JSON file."
+  ],
+  "futureScope": [
+    "Complete and document the training-only rolling backtest and single holdout evaluation.",
+    "Replace lexical answer validation with semantic entailment checks.",
+    "Expand the SOP corpus and add automated unit tests."
+  ]
+}
