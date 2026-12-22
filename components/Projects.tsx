@@ -100,8 +100,9 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
           src={thumbnail}
           alt={`${project.title} project preview`}
           fill
+          unoptimized
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 360px"
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+          className="object-contain bg-surface-subtle transition-transform duration-300 group-hover:scale-[1.015]"
         />
       </Link>
       <div className="flex flex-1 flex-col p-5">

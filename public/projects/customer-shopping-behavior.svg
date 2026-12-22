@@ -1,22 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 210" width="500" height="210" fill="none">
-  <rect width="500" height="210" fill="#FAFAF8"/>
+  <rect width="500" height="210" fill="#FAF8F5"/>
   <defs>
     <pattern id="grid-customer-shopping-behavior" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E8E8E5" stroke-width="0.6" stroke-opacity="0.7"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E6E2DC" stroke-width="0.6" stroke-opacity="0.75"/>
     </pattern>
   </defs>
   <rect width="500" height="210" fill="url(#grid-customer-shopping-behavior)"/>
-  <text x="44" y="40" font-family="monospace" font-size="10.5" letter-spacing="1.2" fill="#456B91">DS · ANALYTICS BI</text>
-  <text x="44" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#252525">Retail Cohort & RFM</text>
-  
-      <rect x="44" y="76" width="412" height="106" rx="4" fill="#FFFFFF" stroke="#E8E8E5" stroke-width="1.5"/>
-      <rect x="64" y="130" width="32" height="36" rx="2" fill="#E8E8E5"/>
-      <rect x="110" y="112" width="32" height="54" rx="2" fill="#456B91" fill-opacity="0.45"/>
-      <rect x="156" y="96" width="32" height="70" rx="2" fill="#456B91"/>
-      <rect x="202" y="118" width="32" height="48" rx="2" fill="#456B91" fill-opacity="0.7"/>
-      <line x1="262" y1="98" x2="432" y2="98" stroke="#E8E8E5" stroke-width="1.5"/>
-      <rect x="262" y="110" width="76" height="22" rx="3" fill="#FAFAF8" stroke="#E8E8E5"/>
-      <rect x="348" y="110" width="84" height="22" rx="3" fill="#EEF3F7" stroke="#456B91" stroke-opacity="0.4"/>
-      <rect x="262" y="140" width="170" height="22" rx="3" fill="#FAFAF8" stroke="#E8E8E5"/>
-    
+
+  <text x="44" y="38" font-family="monospace" font-size="10.5" letter-spacing="1.2" fill="#7A2E3B">DATA SCIENCE · RETAIL BEHAVIOR</text>
+  <text x="44" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F1E1C">Customer Shopping Analysis</text>
+
+  <rect x="44" y="78" width="412" height="108" rx="7" fill="#FFFFFF" stroke="#E6E2DC" stroke-width="1.5"/>
+
+  <rect x="58" y="92" width="88" height="80" rx="5" fill="#FAF8F5" stroke="#E6E2DC"/>
+  <text x="68" y="108" font-family="monospace" font-size="9" fill="#5D5A55">KPI OVERVIEW</text>
+  <text x="68" y="132" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#7A2E3B">12.4K</text>
+  <text x="68" y="144" font-family="system-ui, sans-serif" font-size="8.5" fill="#77736C">TOTAL ORDERS</text>
+  <line x1="68" y1="152" x2="136" y2="152" stroke="#E6E2DC"/>
+  <rect x="68" y="160" width="68" height="5" rx="2.5" fill="#F2DDE1"/>
+  <rect x="68" y="160" width="47" height="5" rx="2.5" fill="#7A2E3B"/>
+
+  <rect x="156" y="92" width="188" height="80" rx="5" fill="#FAF8F5" stroke="#E6E2DC"/>
+  <text x="168" y="108" font-family="monospace" font-size="9" fill="#5D5A55">PURCHASES BY CATEGORY</text>
+  <line x1="168" y1="156" x2="332" y2="156" stroke="#E6E2DC"/>
+  <rect x="168" y="140" width="22" height="16" rx="2" fill="#E6E2DC"/>
+  <rect x="198" y="127" width="22" height="29" rx="2" fill="#B86C79"/>
+  <rect x="228" y="118" width="22" height="38" rx="2" fill="#7A2E3B"/>
+  <rect x="258" y="132" width="22" height="24" rx="2" fill="#A64F61"/>
+  <rect x="288" y="121" width="22" height="35" rx="2" fill="#C58A94"/>
+
+  <rect x="354" y="92" width="88" height="80" rx="5" fill="#FAF8F5" stroke="#E6E2DC"/>
+  <text x="364" y="108" font-family="monospace" font-size="9" fill="#5D5A55">PAYMENT MIX</text>
+  <circle cx="398" cy="136" r="22" stroke="#E6E2DC" stroke-width="10"/>
+  <circle cx="398" cy="136" r="22" stroke="#7A2E3B" stroke-width="10" stroke-dasharray="83 138" stroke-dashoffset="-20" transform="rotate(-90 398 136)"/>
+  <circle cx="398" cy="136" r="7" fill="#FFFFFF"/>
+  <rect x="364" y="166" width="52" height="5" rx="2.5" fill="#F2DDE1"/>
+  <rect x="364" y="166" width="36" height="5" rx="2.5" fill="#7A2E3B"/>
 </svg>
