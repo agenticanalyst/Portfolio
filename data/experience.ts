@@ -46,6 +46,8 @@ export const experienceData: ExperienceEntry[] = [
     duration: "23 July 2026 – 20 August 2026",
     responsibilities: [
       "Worked on a hospital demand forecasting project using R and RStudio.",
+      "Explored historical healthcare demand patterns and visualized demand trends with ggplot2.",
+      "Linked project findings to hospital capacity planning observations.",
     ],
     technologies: ["R", "RStudio", "ggplot2"],
     achievements: [],

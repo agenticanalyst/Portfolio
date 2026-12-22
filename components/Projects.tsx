@@ -27,7 +27,7 @@ const outcomeBySlug: Record<string, string> = {
   "freshcart-analytics": "Cleaned 2,657 records to 2,577 and reconciled retail revenue and profit.",
   "quickbite-delivery-analytics": "Analyzed 14,673 orders across delivery time, cancellations, and retention.",
   "banking-credit-risk": "Built a synthetic credit-risk prototype with FastAPI, Random Forest, and a React dashboard.",
-  "healthcare-demand-forecasting": "Built a synthetic 13-week forecasting and resource-planning dashboard.",
+  "healthcare-demand-forecasting": "Completed the Yuva Intern hospital forecasting project using R, RStudio, and ggplot2.",
   "ai-saas-dashboard": "Built a full-stack SaaS workspace with Django REST, React, PostgreSQL, Redis, and Docker.",
   "ai-research-assistant": "Built an n8n research agent with Groq, memory, calculator, Wikipedia, and HTTP tools.",
   "resolve-ai": "Public agentic complaint-management project; implementation details require repository documentation.",

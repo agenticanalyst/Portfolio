@@ -23,7 +23,7 @@ export const experienceData: ExperienceEntry[] = [
   {
     id: "yuva-intern-henry-harvin",
     verified: true,
-    source: "User internship record",
+    source: "User internship record + Resume",
     organization: "Yuva Intern by Henry Harvin",
     role: "Virtual R Data Analyst Intern",
     duration: "Jul 2026 - Aug 2026",
@@ -31,9 +31,11 @@ export const experienceData: ExperienceEntry[] = [
     bullets: [
       "Explored healthcare demand data and historical patterns using R, RStudio, and ggplot2.",
       "Created visualizations to present demand trends and support hospital-planning observations.",
-      "TODO: Add the verified dataset size, the analysis method used, and the main documented finding.",
     ],
     tools: ["R", "RStudio", "ggplot2"],
+    linkedProjects: [
+      { title: "Hospital Demand Forecasting", slug: "healthcare-demand-forecasting" },
+    ],
   },
   {
     id: "cisco-virtual-internship",
