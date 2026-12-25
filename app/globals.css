@@ -1,24 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0A0D14;
-  --surface: #121826;
-  --surface-subtle: #0F1420;
-  --ink: #EEF1F7;
-  --ink-muted: #9AA4B8;
-  --line: #222B3D;
-  --accent: #5B8CFF;
-  --accent-hover: #77A0FF;
-  --accent-soft: rgba(91, 140, 255, 0.14);
-
-  --background: var(--bg);
-  --foreground: var(--ink);
-  --border: var(--line);
-  --surface-muted: var(--surface-subtle);
-  --secondary: var(--ink-muted);
-}
-
-:root[data-theme="light"] {
   --bg: #F5F3EE;
   --surface: #FFFFFF;
   --surface-subtle: #FAF9F6;
@@ -40,19 +22,13 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
-  --font-serif: var(--font-space-grotesk), "Segoe UI", sans-serif;
-  --font-display: var(--font-space-grotesk), "Segoe UI", sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
-}
-
-:root[data-theme="light"] html,
-:root[data-theme="light"] {
   color-scheme: light;
 }
 
@@ -80,20 +56,6 @@ body {
     opacity: 0;
     transform: translateY(8px);
   }
-
-  @keyframes toolMarquee {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
-  .tool-marquee-track {
-    animation: toolMarquee 32s linear infinite;
-    will-change: transform;
-  }
   to {
     opacity: 1;
     transform: translateY(0);
@@ -111,7 +73,7 @@ body {
 .section-heading {
   border-bottom: 1px solid var(--line);
   padding-bottom: 0.75rem;
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 1.25rem;
   line-height: 1.3;
   font-weight: 600;
@@ -121,9 +83,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .tool-marquee-track {
-    animation: none;
   }
   .reveal-fade,
   .reveal-fade-delay {

@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import { profileData } from "@/content/profile";
 import { CloseIcon, DownloadIcon, MenuIcon } from "./Icons";
 
@@ -26,19 +24,6 @@ export function Navbar({ resumeAvailable }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      if (!mobileOpen) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      gsap.timeline()
-        .to(overlayRef.current, { opacity: 1, duration: 0.28, ease: "power2.out" })
-        .from(".overlay-menu-link", { opacity: 0, y: 18, duration: 0.38, stagger: 0.055 }, 0.08);
-    },
-    { dependencies: [mobileOpen], scope: overlayRef }
-  );
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -73,7 +58,7 @@ export function Navbar({ resumeAvailable }: NavbarProps) {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-[100] border-b border-line bg-bg/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/#home"
@@ -85,6 +70,34 @@ export function Navbar({ resumeAvailable }: NavbarProps) {
           <span>{profileData.name}</span>
         </Link>
 
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-6 md:flex"
+        >
+          {navLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-[13px] font-medium text-ink-muted transition-colors hover:text-ink"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-2 md:flex">
+          {resumeAvailable ? (
+            <a
+              href={profileData.resume.path}
+              download="Saurabh_Sen_Resume.pdf"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-accent px-3.5 text-xs font-medium text-white transition-colors hover:bg-accent-hover"
+            >
+              <DownloadIcon className="h-3.5 w-3.5" />
+              <span>Resume</span>
+            </a>
+          ) : null}
+        </div>
+
         <button
           ref={toggleBtnRef}
           type="button"
@@ -92,7 +105,7 @@ export function Navbar({ resumeAvailable }: NavbarProps) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-accent/50"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink transition-colors hover:border-accent/50 md:hidden"
         >
           {mobileOpen ? <CloseIcon className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
         </button>
@@ -101,25 +114,21 @@ export function Navbar({ resumeAvailable }: NavbarProps) {
       {mobileOpen ? (
         <div
           id="mobile-navigation"
-          ref={(node) => {
-            drawerRef.current = node;
-            overlayRef.current = node;
-          }}
+          ref={drawerRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Navigation menu"
-          className="fixed inset-0 z-50 flex flex-col bg-[#0A0D14] px-6 pb-8 pt-24 opacity-0 sm:px-10"
+          aria-label="Mobile navigation"
+          className="border-t border-line bg-surface px-4 py-4 md:hidden"
         >
-          <nav className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col justify-center" aria-label="Primary navigation">
-            {navLinks.map((item, index) => (
+          <nav className="grid grid-cols-2 gap-1.5">
+            {navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="overlay-menu-link group flex items-baseline gap-4 border-b border-[#222B3D] py-3 font-[family-name:var(--font-display)] text-[clamp(2.25rem,7vw,5.25rem)] font-semibold leading-none tracking-[-0.055em] text-[#EEF1F7] transition-colors hover:text-[#5B8CFF]"
+                className="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink"
               >
-                <span className="text-xs font-medium tracking-normal text-[#9AA4B8]">{String(index + 1).padStart(2, "0")}</span>
-                <span>{item.label}</span>
+                {item.label}
               </Link>
             ))}
           </nav>
