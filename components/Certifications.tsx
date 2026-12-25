@@ -4,7 +4,12 @@ import { Section } from "./Section";
 import { SectionHeading } from "./SectionHeading";
 
 export function Certifications() {
-  const verifiedCerts = certificationsData.filter((item) => item.verified);
+  const verifiedCerts = certificationsData.filter(
+    (item) =>
+      item.verified &&
+      !item.title.toUpperCase().includes("TODO") &&
+      !item.issuer.toUpperCase().includes("TODO")
+  );
   if (verifiedCerts.length === 0) return null;
 
   return (

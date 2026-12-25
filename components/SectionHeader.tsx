@@ -5,11 +5,13 @@ interface SectionHeaderProps {
 }
 
 export function SectionHeader({ index, title, description }: SectionHeaderProps) {
+  const indexFreeLabel = index.replace(/^\d+\s*\/\s*/, "");
+
   return (
     <div className="mb-10 flex flex-col gap-3 border-b border-border pb-6 md:flex-row md:items-end md:justify-between">
       <div>
         <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-          {index}
+          {indexFreeLabel}
         </span>
         <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-foreground sm:text-[1.75rem]">
           {title}

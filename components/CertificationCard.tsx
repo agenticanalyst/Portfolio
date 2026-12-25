@@ -54,11 +54,7 @@ export function CertificationCard({ certification }: CertificationCardProps) {
             <ArrowUpRightIcon className="h-3.5 w-3.5" />
           </a>
         </div>
-      ) : (
-        <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-          TODO: credential link
-        </p>
-      )}
+      ) : null}
     </article>
   );
 }

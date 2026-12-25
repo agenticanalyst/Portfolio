@@ -2,7 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { allProjects, featuredProjects } from "@/content/projects";
 import type { ProjectCaseStudy } from "@/content/schema";
 import { ArrowRightIcon, ArrowUpRightIcon, GitHubIcon } from "./Icons";
@@ -37,14 +40,84 @@ const outcomeBySlug: Record<string, string> = {
 export function Projects() {
   const [track, setTrack] = useState<"all" | "data-science" | "software-engineering">("all");
   const [showFeatured, setShowFeatured] = useState(true);
+  const rootRef = useRef<HTMLElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
   const visible = useMemo(() => {
     const source = showFeatured ? featuredProjects : allProjects;
     return track === "all" ? source : source.filter((project) => project.tracks.includes(track));
   }, [showFeatured, track]);
 
+  useGSAP(
+    () => {
+      gsap.registerPlugin(ScrollTrigger);
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const cursorCleanups: Array<() => void> = [];
+      const cards = gsap.utils.toArray<HTMLElement>(".project-stack-card");
+
+      if (finePointer.matches) {
+        const cursor = cursorRef.current;
+
+        cards.forEach((card) => {
+          const enter = () => {
+            gsap.to(cursor, { opacity: 1, scale: 1, duration: 0.18, overwrite: true });
+          };
+          const leave = () => {
+            gsap.to(cursor, { opacity: 0, scale: 0.75, duration: 0.18, overwrite: true });
+          };
+          const move = (event: MouseEvent) => {
+            gsap.to(cursor, {
+              x: event.clientX,
+              y: event.clientY,
+              duration: 0.28,
+              ease: "power2.out",
+              overwrite: true,
+            });
+          };
+          card.addEventListener("mouseenter", enter);
+          card.addEventListener("mouseleave", leave);
+          card.addEventListener("mousemove", move);
+          cursorCleanups.push(() => {
+            card.removeEventListener("mouseenter", enter);
+            card.removeEventListener("mouseleave", leave);
+            card.removeEventListener("mousemove", move);
+          });
+        });
+      }
+
+      if (!reducedMotion.matches && window.innerWidth >= 768) {
+        cards.forEach((card, index) => {
+          if (index === cards.length - 1) return;
+          gsap.to(card, {
+            scale: 0.96,
+            opacity: 0.82,
+            ease: "none",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 120px",
+              endTrigger: cards[index + 1],
+              end: "top 120px",
+              scrub: 0.8,
+            },
+          });
+        });
+      }
+
+      return () => cursorCleanups.forEach((cleanup) => cleanup());
+    },
+    { scope: rootRef, dependencies: [visible] }
+  );
+
   return (
-    <section id="projects" className="border-t border-line bg-surface-subtle px-6 py-16 sm:px-10 sm:py-20 lg:px-14">
+    <section ref={rootRef} id="projects" className="border-t border-line bg-surface-subtle px-6 py-16 sm:px-10 sm:py-20 lg:px-14">
+      <div
+        ref={cursorRef}
+        aria-hidden="true"
+        className="view-cursor pointer-events-none fixed left-0 top-0 z-[120] hidden h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#5B8CFF] text-xs font-semibold text-[#EEF1F7] opacity-0 scale-75 lg:flex"
+      >
+        View
+      </div>
       <SectionHeader
         index="04 / Featured Projects"
         title="Selected Work"
@@ -81,9 +154,11 @@ export function Projects() {
         </button>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="project-stack-list space-y-6">
         {visible.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <div key={project.slug} className="project-stack-card md:sticky md:top-24">
+            <ProjectCard project={project} />
+          </div>
         ))}
       </div>
     </section>
@@ -94,8 +169,8 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
   const thumbnail = thumbnailBySlug[project.slug] ?? "/projects/portfolio-website.svg";
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-accent/50">
-      <Link href={`/projects/${project.slug}`} className="relative block aspect-[500/210] overflow-hidden border-b border-line bg-surface-subtle">
+    <article className="group flex min-h-[440px] flex-col overflow-hidden border border-[#222B3D] bg-[#121826] sm:min-h-[520px] lg:min-h-[560px]">
+      <Link href={`/projects/${project.slug}`} className="relative block aspect-[16/7] overflow-hidden border-b border-[#222B3D] bg-[#0F1420]">
         <Image
           src={thumbnail}
           alt={`${project.title} project preview`}

@@ -14,6 +14,9 @@ import { Projects } from "@/components/Projects";
 import { Resume } from "@/components/Resume";
 import { Certifications } from "@/components/Certifications";
 import { profileData } from "@/content/profile";
+import { Preloader } from "@/components/Preloader";
+import { CoreToolsMarquee } from "@/components/CoreToolsMarquee";
+import { MotionProvider } from "@/components/MotionProvider";
 
 export default function Home() {
   const resumeAvailable = fs.existsSync(
@@ -52,6 +55,8 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <Preloader />
+      <MotionProvider />
       <Navbar resumeAvailable={resumeAvailable} />
 
       <main
@@ -60,6 +65,7 @@ export default function Home() {
       >
         <div className="mx-auto w-full max-w-[1160px] overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_1px_4px_rgba(31,30,28,0.03)] sm:rounded-3xl">
           <Hero resumeAvailable={resumeAvailable} hasPhoto={false} />
+          <CoreToolsMarquee />
           <About />
           <Education />
           <Expertise />
