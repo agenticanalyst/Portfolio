@@ -15,8 +15,9 @@ import { Resume } from "@/components/Resume";
 import { Certifications } from "@/components/Certifications";
 import { profileData } from "@/content/profile";
 import { Preloader } from "@/components/Preloader";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { CoreToolsMarquee } from "@/components/CoreToolsMarquee";
-import { MotionProvider } from "@/components/MotionProvider";
+import { ScrollMotion } from "@/components/ScrollMotion";
 
 export default function Home() {
   const resumeAvailable = fs.existsSync(
@@ -56,7 +57,8 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Preloader />
-      <MotionProvider />
+      <SmoothScroll />
+      <ScrollMotion />
       <Navbar resumeAvailable={resumeAvailable} />
 
       <main

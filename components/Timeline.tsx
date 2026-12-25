@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Link from "next/link";
 import type { ExperienceEntry } from "@/content/schema";
 import { ArrowRightIcon } from "./Icons";
 
@@ -21,16 +21,16 @@ export function Timeline({ entries }: TimelineProps) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.registerPlugin(ScrollTrigger);
       gsap.fromTo(
-        ".timeline-progress",
+        ".timeline-motion-progress",
         { scaleY: 0, transformOrigin: "top" },
         {
           scaleY: 1,
           ease: "none",
           scrollTrigger: {
             trigger: rootRef.current,
-            start: "top 75%",
+            start: "top 78%",
             end: "bottom 55%",
-            scrub: 0.8,
+            scrub: 0.7,
           },
         }
       );
@@ -41,8 +41,8 @@ export function Timeline({ entries }: TimelineProps) {
   if (verifiedEntries.length === 0) return null;
 
   return (
-    <div ref={rootRef} className="relative space-y-5">
-      <span aria-hidden="true" className="timeline-progress absolute top-2 bottom-2 left-[15px] hidden w-px bg-[#5B8CFF] md:block" />
+    <div ref={rootRef} className="relative space-y-5 before:absolute before:top-2 before:bottom-2 before:left-[15px] before:hidden before:w-px before:bg-line md:before:block">
+      <span aria-hidden="true" className="timeline-motion-progress absolute top-2 bottom-2 left-[15px] hidden w-px bg-accent md:block" />
       {verifiedEntries.map((entry) => (
         <article key={entry.id} className="relative md:pl-11">
           <span

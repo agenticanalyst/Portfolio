@@ -6,7 +6,7 @@ import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-export function MotionProvider() {
+export function SmoothScroll() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -15,18 +15,18 @@ export function MotionProvider() {
 
       gsap.registerPlugin(ScrollTrigger);
       const lenis = new Lenis({
-        duration: 1.1,
+        duration: 1.05,
         smoothWheel: true,
         anchors: true,
       });
 
       lenis.on("scroll", ScrollTrigger.update);
-      const updateTicker = (time: number) => lenis.raf(time * 1000);
-      gsap.ticker.add(updateTicker);
+      const ticker = (time: number) => lenis.raf(time * 1000);
+      gsap.ticker.add(ticker);
       gsap.ticker.lagSmoothing(0);
 
       return () => {
-        gsap.ticker.remove(updateTicker);
+        gsap.ticker.remove(ticker);
         lenis.destroy();
       };
     },
