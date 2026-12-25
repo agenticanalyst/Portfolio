@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { profileData } from "@/content/profile";
+import { AnimationProvider } from "@/components/AnimationProvider";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
   display: "swap",
 });
@@ -63,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${inter.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg text-ink">
         <a
@@ -72,7 +73,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
-        {children}
+        <div id="smooth-wrapper">
+          <div id="smooth-content">
+            <AnimationProvider>{children}</AnimationProvider>
+          </div>
+        </div>
       </body>
     </html>
   );

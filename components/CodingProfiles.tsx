@@ -26,15 +26,25 @@ interface CodingPayload {
 
 export function CodingProfiles() {
   const [data, setData] = useState<CodingPayload | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
 
   useEffect(() => {
     let active = true;
     fetch("/api/coding-profiles")
       .then((response) => (response.ok ? response.json() : Promise.reject()))
       .then((payload: CodingPayload) => {
-        if (active) setData(payload);
+        if (active) {
+          setData(payload);
+          setLoading(false);
+        }
       })
-      .catch(() => undefined);
+      .catch(() => {
+        if (active) {
+          setFetchError(true);
+          setLoading(false);
+        }
+      });
     return () => {
       active = false;
     };
@@ -50,6 +60,11 @@ export function CodingProfiles() {
         description="Public engineering work and verified project repositories. No competitive-programming statistics are shown until a profile is available."
       />
       <div className="grid gap-5">
+        {loading ? (
+          <p className="rounded-xl border border-line bg-surface-subtle p-5 text-sm text-ink-muted">Loading public GitHub repositories...</p>
+        ) : fetchError ? (
+          <p className="rounded-xl border border-line bg-surface-subtle p-5 text-sm text-ink-muted">Public GitHub repositories could not be loaded. You can open the verified profile directly.</p>
+        ) : null}
         <article className="rounded-xl border border-line bg-surface-subtle p-6">
           <div className="flex items-start justify-between border-b border-line pb-4">
             <div className="flex items-center gap-3">
@@ -76,6 +91,21 @@ export function CodingProfiles() {
             ))}
           </div>
         </article>
+
+        {codingProfilesConfig.leetcodeUrl ? (
+          <article className="rounded-xl border border-line bg-surface-subtle p-5">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">Source: public profile link</p>
+            <div className="mt-2 flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-sm font-semibold text-ink">LeetCode</h3>
+                <p className="mt-1 text-xs text-ink-muted">No unofficial scraped statistics are displayed.</p>
+              </div>
+              <a href={codingProfilesConfig.leetcodeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-accent">
+                Open profile <ArrowUpRightIcon className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </article>
+        ) : null}
 
       </div>
     </section>

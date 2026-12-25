@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import gsap from "gsap";
 import { profileData } from "@/content/profile";
 import { CloseIcon, DownloadIcon, MenuIcon } from "./Icons";
 
@@ -13,6 +14,7 @@ const navLinks = [
   { label: "Projects", href: "/#projects" },
   { label: "Experience", href: "/#experience" },
   { label: "Certifications", href: "/#certifications" },
+  { label: "Coding Profiles", href: "/#coding-profiles" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -54,6 +56,11 @@ export function Navbar({ resumeAvailable }: NavbarProps) {
     }
 
     window.addEventListener("keydown", onKeyDown);
+    gsap.fromTo(
+      "#mobile-navigation a",
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.55, stagger: 0.04, ease: "power3.out" }
+    );
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
@@ -70,27 +77,20 @@ export function Navbar({ resumeAvailable }: NavbarProps) {
           <span>{profileData.name}</span>
         </Link>
 
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-6 md:flex"
-        >
-          {navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-[13px] font-medium text-ink-muted transition-colors hover:text-ink"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
+          <Link href="/#about" className="text-[13px] font-medium text-ink-muted transition-colors hover:text-ink">About</Link>
+          <Link href="/#expertise" className="text-[13px] font-medium text-ink-muted transition-colors hover:text-ink">Expertise</Link>
+          <Link href="/#projects" className="text-[13px] font-medium text-ink-muted transition-colors hover:text-ink">Projects</Link>
+          <Link href="/#experience" className="text-[13px] font-medium text-ink-muted transition-colors hover:text-ink">Experience</Link>
+          <Link href="/#contact" className="text-[13px] font-medium text-ink-muted transition-colors hover:text-ink">Contact</Link>
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           {resumeAvailable ? (
             <a
               href={profileData.resume.path}
               download="Saurabh_Sen_Resume.pdf"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-accent px-3.5 text-xs font-medium text-white transition-colors hover:bg-accent-hover"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink px-4 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-white"
             >
               <DownloadIcon className="h-3.5 w-3.5" />
               <span>Resume</span>
@@ -105,7 +105,7 @@ export function Navbar({ resumeAvailable }: NavbarProps) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink transition-colors hover:border-accent/50 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-accent/50 lg:hidden"
         >
           {mobileOpen ? <CloseIcon className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
         </button>
@@ -118,15 +118,15 @@ export function Navbar({ resumeAvailable }: NavbarProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="border-t border-line bg-surface px-4 py-4 md:hidden"
+          className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto border-t border-line bg-bg px-5 py-8 lg:hidden"
         >
-          <nav className="grid grid-cols-2 gap-1.5">
+          <nav className="mx-auto grid max-w-[1120px] gap-1">
             {navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink"
+                className="border-b border-line py-3 font-serif text-2xl font-semibold text-ink transition-colors hover:text-accent"
               >
                 {item.label}
               </Link>

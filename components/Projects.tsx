@@ -62,7 +62,7 @@ export function Projects() {
               key={value}
               type="button"
               onClick={() => setTrack(value)}
-              className={`rounded-md border px-3 py-1.5 text-xs font-medium ${
+              className={`rounded-full border px-4 py-2 text-xs font-medium ${
                 track === value
                   ? "border-accent bg-accent text-white"
                   : "border-line bg-surface text-ink-muted hover:border-accent/50"
@@ -102,7 +102,7 @@ function ProjectCard({ project }: { project: ProjectCaseStudy }) {
           fill
           unoptimized
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 360px"
-          className="object-contain bg-surface-subtle transition-transform duration-300 group-hover:scale-[1.015]"
+          className="scale-[0.8] object-contain bg-surface-subtle opacity-90 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100"
         />
       </Link>
       <div className="flex flex-1 flex-col p-5">

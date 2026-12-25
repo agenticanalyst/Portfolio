@@ -30,10 +30,6 @@ export function Expertise() {
         </span>
       </div>
 
-      <p className="mb-8 rounded-lg border border-dashed border-line bg-surface px-4 py-3 text-xs leading-relaxed text-ink-muted">
-        <strong className="text-ink">Currently learning:</strong> Embeddings, vector databases, semantic search, LangGraph, TypeScript, C++, Hugging Face, and broader ETL/data-pipeline tooling. These skills are listed only because they appear in the resume or study plan, not because project evidence is complete.
-      </p>
-
       <div className="space-y-12">
         {verifiedTracks.map((track) => (
           <div key={track.id} id={track.id} className="scroll-mt-24">

@@ -37,14 +37,4 @@ export const experienceData: ExperienceEntry[] = [
       { title: "Hospital Demand Forecasting", slug: "healthcare-demand-forecasting" },
     ],
   },
-  {
-    id: "cisco-virtual-internship",
-    verified: false,
-    source: "Excluded per verification rules: role and duration unverified",
-    organization: "Cisco Virtual Internship",
-    role: "Unverified",
-    duration: "Unverified",
-    summary: "Excluded until role and dates are verified.",
-    tools: [],
-  },
 ];

@@ -75,7 +75,7 @@ export default async function ProjectCaseStudyPage(props: {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-bg text-ink">
       <Navbar resumeAvailable={resumeAvailable} />
       <main id="main-content" className="flex-1">
         <ProjectDetails project={project} />

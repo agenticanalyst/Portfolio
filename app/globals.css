@@ -1,28 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #F5F3EE;
+  --bg: #F7F5F0;
   --surface: #FFFFFF;
-  --surface-subtle: #FAF9F6;
-  --ink: #1E1E22;
-  --ink-muted: #5F5F68;
-  --line: #E7E3DA;
-  --accent: #7B2D3B;
-  --accent-hover: #62222E;
-  --accent-soft: #F1E4E6;
+  --surface-subtle: #FBFAF7;
+  --ink: #1C1C1E;
+  --ink-muted: #626269;
+  --line: #E8E4DA;
+  --accent: #312E81;
+  --accent-hover: #272567;
+  --accent-soft: #EAE9F8;
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-background: var(--bg);
   --color-surface: var(--surface);
   --color-surface-subtle: var(--surface-subtle);
+  --color-surface-muted: var(--surface-subtle);
   --color-ink: var(--ink);
+  --color-foreground: var(--ink);
   --color-ink-muted: var(--ink-muted);
+  --color-secondary: var(--ink-muted);
   --color-line: var(--line);
+  --color-border: var(--line);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -83,6 +88,91 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .tool-marquee {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    animation: toolMarquee 18s linear infinite;
+    will-change: transform;
+  }
+
+  .tool-marquee span {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .tool-marquee i {
+    width: 5px;
+    height: 5px;
+    margin: 0 1.25rem;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  @keyframes toolMarquee {
+    to { transform: translateX(-50%); }
+  }
+
+  .site-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 8vw, 5rem);
+    letter-spacing: -0.04em;
+  }
+
+  .site-preloader-dots {
+    color: #a5a3d6;
+    letter-spacing: 0.05em;
+    animation: preloaderPulse 0.7s ease-in-out infinite alternate;
+  }
+
+  @keyframes preloaderPulse {
+    to { opacity: 0.35; }
+  }
+
+  .site-cursor {
+    position: fixed;
+    left: -8px;
+    top: -8px;
+    z-index: 110;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: rgba(49, 46, 129, 0.08);
+    transform-origin: center;
+    transition: width 0.18s ease, height 0.18s ease, left 0.18s ease, top 0.18s ease;
+  }
+
+  .site-cursor.is-active {
+    left: -20px;
+    top: -20px;
+    width: 40px;
+    height: 40px;
+    background: rgba(49, 46, 129, 0.12);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tool-marquee { animation: none; }
+    .site-cursor { display: none; }
   }
   .reveal-fade,
   .reveal-fade-delay {

@@ -9,50 +9,50 @@ export function About() {
     <Section id="about" className="bg-surface-subtle">
       <SectionHeading
         eyebrow="01 / About Me"
-        title="Analytical Rigor & Practical Software"
-        description="Grounded across two complementary tracks: Data Science and Software Engineering."
+        title="Data, clarity, and practical systems"
+        description="Two complementary tracks, one evidence-led way of working."
       />
 
-      <div className="grid gap-8 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-8">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-5">
           {profileData.aboutParagraphs.map((paragraph) => (
             <p
               key={paragraph}
-              className="max-w-[65ch] text-sm leading-relaxed text-ink sm:text-[15.5px]"
+              className="max-w-[68ch] text-base leading-relaxed text-ink-muted sm:text-lg"
             >
               {paragraph}
             </p>
           ))}
-        </div>
-
-        <aside className="space-y-3 lg:col-span-4">
-          <div className="rounded-xl border border-line bg-surface p-5">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
-              Focus Tracks
-            </p>
-            <div className="mt-3 space-y-2.5">
-              <div className="rounded-lg border border-line bg-surface-subtle p-3.5">
-                <span className="font-mono text-[11px] text-accent">01</span>
-                <p className="mt-0.5 text-sm font-semibold text-ink">
-                  DATA SCIENCE
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                  Data cleaning, SQL analytics, predictive ML, PySpark pipelines,
-                  RAG &amp; agentic orchestration.
-                </p>
-              </div>
-              <div className="rounded-lg border border-line bg-surface-subtle p-3.5">
-                <span className="font-mono text-[11px] text-accent">02</span>
-                <p className="mt-0.5 text-sm font-semibold text-ink">
-                  SOFTWARE ENGINEERING
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                  FastAPI &amp; Django REST APIs, relational databases, JWT
-                  authentication, React &amp; Next.js interfaces.
-                </p>
-              </div>
+          <div className="border-t border-line pt-5">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-accent">Beyond the work</p>
+            <div className="flex flex-wrap gap-2">
+              {profileData.beyondCoding.tags.map((interest) => (
+                <span key={interest} className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-ink-muted">
+                  {interest}
+                </span>
+              ))}
             </div>
           </div>
+        </div>
+
+        <aside className="border-l-0 border-line lg:border-l lg:pl-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">My method</p>
+          <ol className="mt-5 space-y-0">
+            {[
+              ["01", "Audit", "Inspect data quality and source limitations."],
+              ["02", "Assume", "Document assumptions before building."],
+              ["03", "Test", "Validate models and software with evidence."],
+              ["04", "Explain", "State results and limitations clearly."],
+            ].map(([number, title, detail]) => (
+              <li key={number} className="grid grid-cols-[36px_1fr] gap-3 border-t border-line py-4">
+                <span className="font-mono text-xs text-accent">{number}</span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">{title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </aside>
       </div>
     </Section>

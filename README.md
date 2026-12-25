@@ -16,6 +16,18 @@ npm run lint
 npm run build
 ```
 
+## Environment
+
+Copy `.env.example` to `.env.local` for optional integrations:
+
+- `RESEND_API_KEY` — private Resend API key
+- `CONTACT_RECEIVER_EMAIL` — destination inbox
+- `CONTACT_FROM_EMAIL` — optional verified Resend sender
+- `NEXT_PUBLIC_SITE_URL` — canonical public URL
+- `GITHUB_TOKEN` — optional GitHub API token for higher API limits
+
+No secrets are included in the client bundle. The contact API returns a configuration error until Resend values are provided.
+
 ## Portfolio content
 
 - Personal details and education: `content/profile.ts`

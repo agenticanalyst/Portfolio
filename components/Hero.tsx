@@ -19,11 +19,12 @@ export function Hero({ resumeAvailable, hasPhoto }: HeroProps) {
   return (
     <section
       id="home"
-      className="bg-surface px-6 py-16 text-center sm:px-10 sm:py-22 lg:px-14 lg:py-24"
+      className="relative overflow-hidden bg-bg px-6 py-20 sm:px-10 sm:py-24 lg:px-14 lg:py-28"
     >
-      <div className="mx-auto flex max-w-3xl flex-col items-center">
+      <div className="mx-auto grid max-w-[1120px] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div>
         {hasPhoto ? (
-          <div className="reveal-fade relative mb-6 h-28 w-28 overflow-hidden rounded-full border-4 border-surface shadow-[0_8px_30px_rgba(31,30,34,0.10)] ring-1 ring-line sm:h-36 sm:w-36">
+          <div className="reveal-fade relative mb-7 h-28 w-28 overflow-hidden rounded-full border-4 border-surface shadow-[0_8px_30px_rgba(31,30,34,0.10)] ring-1 ring-line sm:h-36 sm:w-36">
             <Image
               src="/images/saurabh-profile.jpg"
               alt={`${profileData.name} portrait`}
@@ -34,49 +35,41 @@ export function Hero({ resumeAvailable, hasPhoto }: HeroProps) {
             />
           </div>
         ) : (
-          <div
-            aria-hidden="true"
-            className="reveal-fade mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-line bg-surface-subtle font-serif text-xl font-semibold text-accent"
-          >
+          <div aria-hidden="true" className="reveal-fade mb-7 inline-flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface font-serif text-sm font-semibold text-accent">
             {profileData.initials}
           </div>
         )}
 
-        <p className="reveal-fade inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3.5 py-1 text-xs font-medium text-ink-muted">
+        <p className="reveal-fade inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
           <MapPinIcon className="h-3.5 w-3.5 text-accent" />
           <span>{profileData.location}</span>
         </p>
 
-        <h1 className="reveal-fade mt-5 font-serif text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.1] font-semibold tracking-tight text-ink">
+        <h1 data-char-reveal className="reveal-fade mt-5 max-w-[800px] font-serif text-[clamp(3.25rem,8vw,7rem)] leading-[0.88] font-semibold tracking-[-0.055em] text-ink">
           {profileData.name}
         </h1>
 
-        <p className="reveal-fade-delay mt-3 font-mono text-xs font-medium tracking-[0.18em] text-accent sm:text-sm">
+        <p className="reveal-fade-delay mt-6 text-sm font-semibold uppercase tracking-[0.16em] text-accent sm:text-base">
           {profileData.headline}
         </p>
 
-        <p className="reveal-fade-delay mt-6 max-w-[65ch] text-base leading-relaxed text-ink-muted sm:text-[17px]">
+        <p className="reveal-fade-delay mt-5 max-w-[68ch] text-base leading-relaxed text-ink-muted sm:text-lg">
           {profileData.introduction}
         </p>
 
-        <div className="reveal-fade-delay mt-7 grid w-full max-w-2xl grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface-subtle sm:grid-cols-4" aria-label="Key project results">
-          {[
-            ["2,657 → 2,577", "FreshCart records"],
-            ["14,673", "QuickBite orders"],
-            ["Rs 809,220.15", "Verified revenue"],
-            ["Synthetic", "BankRisk AI data"],
-          ].map(([value, label]) => (
-            <div key={label} className="border-b border-r border-line px-3 py-3 text-center last:border-r-0 sm:border-b-0">
-              <p className="font-serif text-sm font-semibold text-ink sm:text-base">{value}</p>
-              <p className="mt-0.5 text-[10px] leading-tight text-ink-muted sm:text-xs">{label}</p>
-            </div>
-          ))}
+        <div className="reveal-fade-delay mt-7 overflow-hidden border-y border-line py-3" aria-label="Core tools">
+          <div className="tool-marquee">
+            {["Python", "SQL", "Pandas", "Machine Learning", "Generative AI", "Next.js",
+              "Python", "SQL", "Pandas", "Machine Learning", "Generative AI", "Next.js"].map((tool, index) => (
+              <span key={`${tool}-${index}`}>{tool}<i aria-hidden="true" /></span>
+            ))}
+          </div>
         </div>
 
-        <div className="reveal-fade-delay mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="reveal-fade-delay mt-8 flex flex-wrap items-center gap-3">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
           >
             <span>View Projects</span>
             <ArrowRightIcon className="h-4 w-4" />
@@ -86,7 +79,7 @@ export function Hero({ resumeAvailable, hasPhoto }: HeroProps) {
             <a
               href={profileData.resume.path}
               download="Saurabh_Sen_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent"
             >
               <DownloadIcon className="h-4 w-4 text-accent" />
               <span>Download Resume</span>
@@ -94,7 +87,7 @@ export function Hero({ resumeAvailable, hasPhoto }: HeroProps) {
           ) : null}
         </div>
 
-        <div className="reveal-fade-delay mt-8 flex items-center justify-center gap-3 border-t border-line pt-6">
+        <div className="reveal-fade-delay mt-8 flex items-center gap-3">
           <a
             href={profileData.githubUrl}
             target="_blank"
@@ -121,6 +114,18 @@ export function Hero({ resumeAvailable, hasPhoto }: HeroProps) {
             <MailIcon className="h-4 w-4" />
           </a>
         </div>
+        </div>
+
+        <aside aria-label="Analytics and AI focus" className="hidden lg:block">
+          <div className="relative aspect-square rounded-full border border-line bg-surface p-8 shadow-[0_18px_60px_rgba(49,46,129,0.08)]">
+            <div className="absolute inset-[18%] rounded-full border border-dashed border-accent/40" />
+            <div className="absolute left-1/2 top-1/2 flex h-32 w-32 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-center text-xs font-semibold uppercase leading-relaxed tracking-[0.14em] text-white">
+              Data<br />→<br />Decision
+            </div>
+            <span className="absolute left-5 top-16 h-2 w-2 rounded-full bg-accent" />
+            <span className="absolute bottom-12 right-8 h-3 w-3 rounded-full border-2 border-accent" />
+          </div>
+        </aside>
       </div>
     </section>
   );

@@ -11,7 +11,6 @@ import {
   MapPinIcon,
   PhoneIcon,
 } from "./Icons";
-import { SectionHeader } from "./SectionHeader";
 
 const INQUIRY_CATEGORIES = [
   "Job Opportunity",
@@ -140,13 +139,14 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="border-t border-border bg-surface px-6 py-16 sm:px-10 sm:py-20 lg:px-14"
+      className="border-t border-ink bg-ink px-6 py-16 text-white sm:px-10 sm:py-20 lg:px-14"
     >
-      <SectionHeader
-        index="09 / Contact"
-        title="Get in Touch"
-        description="Open to internships, full-stack software engineering roles, data science collaborations, and technical discussions."
-      />
+      <div className="mb-12 border-b border-white/15 pb-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">09 / Contact</p>
+        <h2 className="mt-3 font-serif text-[clamp(3.25rem,8vw,7rem)] leading-[0.88] tracking-[-0.055em]">
+          Let&apos;s work together
+        </h2>
+      </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Direct Contact Details */}

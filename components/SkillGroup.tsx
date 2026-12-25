@@ -15,24 +15,32 @@ export function SkillGroup({ group }: SkillGroupProps) {
   if (!group.verified || verifiedSkills.length === 0) return null;
 
   return (
-    <article className="rounded-xl border border-line bg-surface p-5">
-      <h4 className="border-b border-line pb-2.5 text-sm font-semibold text-ink">
-        {group.title}
-      </h4>
+    <article className="border-t border-line pt-4">
+      <h4 className="text-sm font-semibold text-ink">{group.title}</h4>
 
-      <div className="mt-3.5 flex flex-wrap gap-2">
-        {verifiedSkills.map((skill) => (
-          <span
-            key={skill.name}
-            title={skill.note ? `${skill.level} — ${skill.note}` : skill.level}
-            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium ${levelClasses[skill.level]}`}
-          >
-            <span>{skill.name}</span>
-            <span className="font-mono text-[10px] text-accent">
-              · {skill.level === "Currently Learning" ? "Learning" : skill.level}
-            </span>
-          </span>
-        ))}
+      <div className="mt-4 space-y-4">
+        {(["Proficient", "Intermediate", "Currently Learning"] as SkillLevel[]).map((level) => {
+          const levelSkills = verifiedSkills.filter((skill) => skill.level === level);
+          if (levelSkills.length === 0) return null;
+          return (
+            <div key={level}>
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                {level === "Currently Learning" ? "Currently learning" : level}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {levelSkills.map((skill) => (
+                  <span
+                    key={skill.name}
+                    title={skill.note ? `${skill.level} — ${skill.note}` : skill.level}
+                    className={`inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-medium ${levelClasses[skill.level]}`}
+                  >
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </article>
   );

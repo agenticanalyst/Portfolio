@@ -51,7 +51,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-bg text-ink">
       <Navbar resumeAvailable={resumeAvailable} />
 
       <main
